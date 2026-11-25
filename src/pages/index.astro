@@ -292,10 +292,10 @@ const worksPhoto = galleryImages[7]?.src ?? aboutImages.capability2;
   @media (min-width: 800px) { .logos { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
   /* Offices */
-  .offices li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.5rem; padding-block: 1.1rem; align-items: baseline; }
+  .offices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1.5rem; padding-block: 1.1rem; align-items: baseline; }
   .offices .city { font-size: clamp(1.75rem, 3vw, 2.6rem); }
   .offices .role { color: var(--fg-3); font-size: 0.9375rem; grid-column: 1; }
-  .offices a { grid-row: 1; grid-column: 2; font-weight: 600; }
+  .offices a { grid-row: 1; grid-column: 2; font-weight: 600; white-space: nowrap; }
   .offices a:hover { color: var(--accent); }
   @media (min-width: 700px) {
     .offices li { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; }
