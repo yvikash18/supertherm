@@ -1,4 +1,7 @@
 ---
+// Compact product card for the home page: photo, name, series and the
+// headline rating. The whole card links to the product on /products, where
+// the description and full specifications live.
 import Icon from './Icon.astro';
 import { si } from '../lib/format';
 interface Props {
@@ -8,24 +11,30 @@ interface Props {
     series: string;
     tag: string;
     image?: string;
-    blurb: string;
     specs: string[];
   };
   index?: number;
 }
 const { product, index = 0 } = Astro.props;
+const headline = product.specs[0];
 ---
 
-<article class="card group flex h-full flex-col" data-tilt data-reveal style={`--reveal-delay:${index * 70}ms`}>
+<a
+  href={`/products#${product.slug}`}
+  class="card group flex h-full flex-col overflow-hidden"
+  data-tilt
+  data-reveal
+  style={`--reveal-delay:${index * 70}ms`}
+>
   {
     product.image && (
-      <div class="aspect-[16/11] overflow-hidden bg-ink-3" data-wipe style={`--wd:${index * 90}ms`}>
+      <div class="aspect-[4/3] overflow-hidden bg-ink-3" data-wipe style={`--wd:${index * 90}ms`}>
         <div class="h-full w-full overflow-hidden">
           <img
             src={product.image}
             alt={`${product.name}, ${product.series}`}
             width="640"
-            height="440"
+            height="480"
             loading="lazy"
             decoding="async"
             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
@@ -35,19 +44,16 @@ const { product, index = 0 } = Astro.props;
     )
   }
 
-  <div class="flex flex-1 flex-col p-6">
-    <p class="text-[0.8rem] font-medium text-faint">{product.tag}</p>
-    <h3 class="mt-1.5 text-[1.35rem] font-bold leading-tight">{product.name}</h3>
-    <p class="mt-1 text-[0.88rem] font-medium text-accent">{product.series}</p>
-    <p class="mt-3 text-[0.93rem] leading-[1.65] text-muted">{si(product.blurb)}</p>
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-faint">{product.tag}</p>
+    <h3 class="mt-1.5 text-[1.25rem] font-bold leading-tight transition-colors group-hover:text-accent">{product.name}</h3>
+    <p class="mb-5 mt-1 text-[0.88rem] text-muted">{product.series}</p>
 
-    <ul class="my-5 flex flex-col gap-2 border-t border-line pt-4">
-      {product.specs.map((s) => <li class="text-[0.88rem]">{si(s)}</li>)}
-    </ul>
-
-    <a href={`/products#${product.slug}`} class="link mt-auto inline-flex w-fit items-center gap-1.5 text-[0.92rem] font-semibold">
-      {product.name} details
-      <Icon name="arrow" class="h-4 w-4" />
-    </a>
+    <div class="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4">
+      {headline && <span class="font-display text-[0.95rem] font-semibold">{si(headline)}</span>}
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:border-molten-500 group-hover:bg-molten-500 group-hover:text-[#1a0a00]" aria-hidden="true">
+        <Icon name="arrow" class="h-4 w-4" />
+      </span>
+    </div>
   </div>
-</article>
+</a>
