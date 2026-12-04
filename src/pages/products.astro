@@ -41,10 +41,14 @@ const productSchema = {
   <PageHero title={hero.title} subtitle={hero.subtitle} />
 
   <!-- Sticky quick-nav -->
-  <nav aria-label="Product sections" class="sticky top-[4.75rem] z-20 border-b border-line bg-ink/95 backdrop-blur">
+  <nav aria-label="Product sections" class="sticky top-[4.75rem] z-20 border-b border-line bg-ink/95 backdrop-blur" data-spy-nav>
     <div class="mx-auto flex w-full max-w-7xl gap-2 overflow-x-auto px-5 py-3 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {products.map((p) => (
-        <a href={`#${p.slug}`} class="flex-none whitespace-nowrap rounded-md border border-line px-3.5 py-2 text-[0.88rem] text-muted hover:border-molten-400 hover:text-fg">
+        <a
+          href={`#${p.slug}`}
+          data-spy-link={p.slug}
+          class="flex-none whitespace-nowrap rounded-md border border-line px-3.5 py-2 text-[0.88rem] text-muted transition-colors hover:border-molten-400 hover:text-fg aria-[current=true]:border-molten-500 aria-[current=true]:bg-molten-500 aria-[current=true]:text-[#1a0a00]"
+        >
           {p.name}
         </a>
       ))}
@@ -52,7 +56,7 @@ const productSchema = {
   </nav>
 
   {products.map((p, i) => (
-    <section id={p.slug} class:list={['scroll-mt-36 border-b border-line py-16 sm:py-20', i % 2 === 1 && 'bg-ink-2']} aria-labelledby={`${p.slug}-h`}>
+    <section id={p.slug} data-spy-section class:list={['scroll-mt-36 border-b border-line py-16 sm:py-20', i % 2 === 1 && 'bg-ink-2']} aria-labelledby={`${p.slug}-h`}>
       <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
         <!-- Intro: image + copy -->
         <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
@@ -88,80 +92,158 @@ const productSchema = {
           </div>
         </div>
 
-        <!-- Spec tables -->
-        <h3 class="mt-14 font-display text-[1.25rem] font-semibold">{p.name}: technical specifications</h3>
-        <div class="mt-5 grid gap-6 md:grid-cols-2" data-reveal>
-          {p.specGroups.map((g) => (
-            <div class="card">
-              <h4 class="border-b border-line bg-ink-3 px-5 py-3 font-display text-[0.98rem] font-semibold">{si(g.title)}</h4>
-              <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-left text-[0.88rem] [font-variant-numeric:tabular-nums]">
-                  <thead>
-                    <tr>
-                      {g.headers.map((h) => (
-                        <th scope="col" class="whitespace-nowrap border-b border-line px-5 py-2.5 text-[0.8rem] font-semibold text-muted">{h}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {g.rows.map((row) => (
-                      <tr>
-                        {row.map((cell, ci) => (
-                          <td class:list={['whitespace-nowrap border-b border-line px-5 py-2.5', ci === 0 ? 'font-semibold' : 'text-muted']}>{si(cell)}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+        <!-- Details: closed by default, open one at a time or all at once -->
+        <div class="mt-12" data-acc-group>
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <h3 class="font-display text-[1.25rem] font-semibold">{p.name}: full details</h3>
+            <button type="button" class="link text-[0.92rem] font-semibold" data-acc-toggle aria-expanded="false">Expand all</button>
+          </div>
+
+          <div class="mt-4 border-t border-line">
+            <details class="acc" name={`${p.slug}-details`}>
+              <summary>
+                <span class="acc-title">Technical specifications</span>
+                <span class="acc-count">{p.specGroups.length} {p.specGroups.length === 1 ? 'table' : 'tables'}</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="acc-body grid gap-6 md:grid-cols-2">
+                {p.specGroups.map((g) => (
+                  <div class="card">
+                    <h4 class="border-b border-line bg-ink-3 px-5 py-3 font-display text-[0.98rem] font-semibold">{si(g.title)}</h4>
+                    <div class="overflow-x-auto">
+                      <table class="w-full border-collapse text-left text-[0.88rem] [font-variant-numeric:tabular-nums]">
+                        <thead>
+                          <tr>
+                            {g.headers.map((h) => (
+                              <th scope="col" class="whitespace-nowrap border-b border-line px-5 py-2.5 text-[0.8rem] font-semibold text-muted">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {g.rows.map((row) => (
+                            <tr>
+                              {row.map((cell, ci) => (
+                                <td class:list={['whitespace-nowrap border-b border-line px-5 py-2.5', ci === 0 ? 'font-semibold' : 'text-muted']}>{si(cell)}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
-          ))}
-        </div>
+            </details>
 
-        <!-- Engineering, safety, highlights -->
-        <div class="mt-6 grid gap-6 lg:grid-cols-3" data-reveal>
-          <div class="card p-6">
-            <h4 class="font-display text-[1rem] font-semibold">Engineering</h4>
-            <dl class="mt-3">
-              {p.meta.map(([k, v]) => (
-                <div class="border-b border-line py-3 last:border-0 last:pb-0">
-                  <dt class="text-[0.82rem] text-faint">{k}</dt>
-                  <dd class="mt-0.5 text-[0.92rem] leading-snug">{si(v)}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+            <details class="acc" name={`${p.slug}-details`}>
+              <summary>
+                <span class="acc-title">Engineering</span>
+                <span class="acc-count">{p.meta.length} items</span>
+                <span class="acc-icon" aria-hidden="true"></span>
+              </summary>
+              <dl class="acc-body grid gap-x-10 md:grid-cols-2">
+                {p.meta.map(([k, v]) => (
+                  <div class="border-b border-line py-3">
+                    <dt class="text-[0.85rem] text-faint">{k}</dt>
+                    <dd class="mt-0.5 leading-snug">{si(v)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
 
-          <div class="card p-6">
-            <h4 class="font-display text-[1rem] font-semibold">Safety features</h4>
-            <ul class="mt-3">
-              {p.safety.map((s) => <li class="border-b border-line py-2.5 text-[0.92rem] last:border-0">{s}</li>)}
-            </ul>
-          </div>
-
-          <div class="card p-6">
-            <h4 class="font-display text-[1rem] font-semibold">Highlights</h4>
-            <ul class="mt-3">
-              {p.features.map((f) => <li class="border-b border-line py-2.5 text-[0.92rem] last:border-0">{si(f)}</li>)}
-            </ul>
-          </div>
-        </div>
-
-        {p.extra && p.extra.length > 0 && (
-          <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal>
-            {p.extra.map((x) => (
-              <div class="card p-6">
-                <h4 class="font-display text-[1rem] font-semibold">{x.title}</h4>
-                <ul class="mt-3">
-                  {x.items.map((it) => <li class="border-b border-line py-2.5 text-[0.92rem] last:border-0">{si(it)}</li>)}
+            {[
+              { title: 'Safety features', items: p.safety },
+              { title: 'Highlights', items: p.features },
+              ...(p.extra ?? []),
+            ].map((grp) => (
+              <details class="acc" name={`${p.slug}-details`}>
+                <summary>
+                  <span class="acc-title">{grp.title}</span>
+                  <span class="acc-count">{grp.items.length} items</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </summary>
+                <ul class="acc-body grid gap-x-10 md:grid-cols-2">
+                  {grp.items.map((it) => (
+                    <li class="flex items-start gap-3 border-b border-line py-3">
+                      <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-accent" />
+                      <span>{si(it)}</span>
+                    </li>
+                  ))}
                 </ul>
-              </div>
+              </details>
             ))}
           </div>
-        )}
+        </div>
       </div>
     </section>
   ))}
 
   <CtaBand title="Not sure which machine fits?" text="Send the part drawing and your production target. An engineer will recommend the configuration and quote it." />
 </Layout>
+
+<style>
+  /* Accordion rows */
+  .acc { border-bottom: 1px solid rgb(var(--c-line)); }
+  .acc summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 0.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc-title { flex: 1; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; transition: color 0.2s; }
+  .acc summary:hover .acc-title { color: rgb(var(--c-molten-400)); }
+  .acc-count { font-size: 0.85rem; color: rgb(var(--c-faint)); font-variant-numeric: tabular-nums; }
+  .acc-icon { position: relative; width: 1.75rem; height: 1.75rem; flex: none; border: 1px solid rgb(var(--c-line)); border-radius: 50%; transition: background-color 0.2s, border-color 0.2s; }
+  .acc-icon::before,
+  .acc-icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.7rem; height: 2px; background: currentColor; translate: -50% -50%; transition: rotate 0.25s; }
+  .acc-icon::after { rotate: 90deg; }
+  .acc[open] .acc-icon { background: rgb(var(--c-molten-500)); border-color: rgb(var(--c-molten-500)); color: #1a0a00; }
+  .acc[open] .acc-icon::after { rotate: 0deg; }
+  .acc-body { padding: 0.25rem 0.25rem 1.75rem; }
+  .acc[open] .acc-body { animation: acc-in 0.35s var(--ease-out-expo); }
+  @keyframes acc-in { from { opacity: 0; transform: translateY(-6px); } }
+</style>
+
+<script>
+  // "Expand all / Collapse all" per product. Opening all removes the
+  // one-at-a-time grouping (the shared `name`), collapsing restores it.
+  document.querySelectorAll<HTMLElement>('[data-acc-group]').forEach((group) => {
+    const btn = group.querySelector<HTMLButtonElement>('[data-acc-toggle]');
+    const items = [...group.querySelectorAll<HTMLDetailsElement>('details.acc')];
+    const names = items.map((d) => d.getAttribute('name'));
+    const sync = () => {
+      const allOpen = items.every((d) => d.open);
+      if (btn) {
+        btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+        btn.setAttribute('aria-expanded', String(allOpen));
+      }
+    };
+    btn?.addEventListener('click', () => {
+      const open = !items.every((d) => d.open);
+      items.forEach((d, i) => {
+        if (open) d.removeAttribute('name');
+        else if (names[i]) d.setAttribute('name', names[i]!);
+        d.open = open;
+      });
+      sync();
+    });
+    items.forEach((d) => d.addEventListener('toggle', sync));
+  });
+
+  // Quick-nav: highlight the product in view and keep its tab visible.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]')].map((a) => [a.dataset.spyLink!, a])
+  );
+  const setActive = (id: string) => {
+    links.forEach((a, key) => a.setAttribute('aria-current', String(key === id)));
+    links.get(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  const spy = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
+  document.querySelectorAll<HTMLElement>('[data-spy-section]').forEach((s) => spy.observe(s));
+</script>
