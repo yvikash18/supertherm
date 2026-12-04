@@ -370,6 +370,7 @@ function drawEditor() {
 
   const ctx = formCtx();
   for (const key of s.keys) {
+    if (UNUSED_KEYS.includes(key)) continue;
     const block = document.createElement('section');
     block.className = 'cx-block';
     const tpl = mergeTemplates(templateOf(defaults[key]), templateOf(work[key]));
@@ -379,12 +380,6 @@ function drawEditor() {
       h.className = 'h3';
       h.textContent = BLOCK_LABELS[key] || humanise(key);
       block.append(h);
-    }
-    if (UNUSED_KEYS.includes(key)) {
-      const n = document.createElement('p');
-      n.className = 'note';
-      n.textContent = 'Not shown anywhere in the current site design. Kept so it is ready if a page starts using it.';
-      block.append(n);
     }
     block.append(renderNode(work, key, tpl, key, BLOCK_LABELS[key] || humanise(key), ctx, true));
     host.append(block);

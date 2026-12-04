@@ -44,8 +44,8 @@ export const SECTIONS: CmsSection[] = [
   },
   {
     slug: 'clients',
-    label: 'Clients & testimonials',
-    blurb: 'Customer quotes, the sectors served and client names.',
+    label: 'Clients',
+    blurb: 'The industries listed on the clients page.',
     keys: ['testimonials', 'clientSectors', 'clients'],
   },
   {
@@ -64,5 +64,6 @@ export const SECTIONS: CmsSection[] = [
 
 export const SECTION_SLUGS = SECTIONS.map((s) => s.slug);
 
-/** Exports that exist in site.ts but are not used by any page in the current design. */
-export const UNUSED_KEYS = ['capabilities', 'clients', 'heroBanners'];
+/** Exports that exist in site.ts but are not used by any page in the current design.
+ *  The console does not show them; their saved values are kept untouched. */
+export const UNUSED_KEYS = ['clients', 'heroBanners', 'testimonials'];

@@ -1,6 +1,7 @@
 ---
 // Headline whose words rise into place one after another. Each word sits in
-// its own mask, so the text still wraps naturally at any width.
+// its own mask, so the text still wraps naturally at any width. The words
+// stay plain text, so screen readers and search engines read the full line.
 interface Props {
   text: string;
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
@@ -15,6 +16,6 @@ const { text, as: Tag = 'h2', class: cls = '', delay = 0, onload = false, id } =
 const words = text.split(/\s+/).filter(Boolean);
 ---
 
-<Tag id={id} class:list={['rise', cls]} data-rise={onload ? 'load' : 'view'} style={`--d:${delay}ms`} aria-label={text}>
-  {words.map((w, i) => (<><span class="w" aria-hidden="true"><span style={`--i:${i}`}>{w}</span></span>{' '}</>))}
+<Tag id={id} class:list={['rise', cls]} data-rise={onload ? 'load' : 'view'} style={`--d:${delay}ms`}>
+  {words.map((w, i) => (<><span class="w"><span style={`--i:${i}`}>{w}</span></span>{' '}</>))}
 </Tag>
