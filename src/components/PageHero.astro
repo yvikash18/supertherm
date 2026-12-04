@@ -31,34 +31,28 @@ const breadcrumbSchema = {
 };
 ---
 
-<section
-  data-ondark
-  class="bg-grid relative overflow-hidden border-b border-line bg-[radial-gradient(120%_100%_at_50%_0%,#16161b,#0a0a0b_70%)] pb-14 pt-36"
->
+<section class="border-b border-line bg-ink-2 pb-12 pt-32 sm:pb-14 sm:pt-36">
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-  <div class="glow-blob" data-parallax="0.25" style="width:460px;height:460px;background:#d63f00;right:-6%;top:-40%;opacity:0.22"></div>
-  <div class="glow-blob" style="width:320px;height:320px;background:#ff9d3d;left:-4%;bottom:-50%;opacity:0.15"></div>
 
-  <div class="relative mx-auto w-full max-w-3xl px-5 sm:px-6">
-    <nav aria-label="Breadcrumb" class="mb-[1.1rem]" data-reveal>
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-5">
       <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8rem]">
         {crumbs.map((c, i) => (
           <li class="flex items-center gap-2">
             {i > 0 && <span class="text-faint" aria-hidden="true">/</span>}
             {i < crumbs.length - 1 ? (
-              <a href={c.href} class="text-faint transition-colors hover:text-molten-300 focus-visible:text-molten-300 focus-visible:outline-none">{c.label}</a>
+              <a href={c.href} class="text-muted hover:text-fg">{c.label}</a>
             ) : (
-              <span class="text-molten-300" aria-current="page">{c.label}</span>
+              <span class="text-fg" aria-current="page">{c.label}</span>
             )}
           </li>
         ))}
       </ol>
     </nav>
-    {eyebrow && <span class="eyebrow" data-reveal style="--reveal-delay:60ms">{eyebrow}</span>}
-    <h1 class="mt-3.5 text-[clamp(2.4rem,6vw,4rem)] font-bold leading-[1.05]" data-reveal style="--reveal-delay:120ms">{title}</h1>
+    <h1 class="max-w-[20ch] text-[clamp(2.2rem,5.5vw,3.6rem)] font-bold leading-[1.05]">{title}</h1>
     {
       subtitle && (
-        <p class="mt-5 max-w-2xl text-[1.1rem] leading-7 text-muted" data-reveal style="--reveal-delay:200ms">
+        <p class="mt-5 max-w-2xl text-[1.1rem] leading-7 text-muted">
           {subtitle}
         </p>
       )

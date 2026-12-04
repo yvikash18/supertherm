@@ -5,110 +5,119 @@ import SectionHeading from '../components/SectionHeading.astro';
 import StatStrip from '../components/StatStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { company, advantages, aboutImages, visionMission, productFeatures, comparison } from '../data/site';
-import { heroFor } from '../data/content';
+import { si } from '../lib/format';
+import { company, advantages, aboutImages, visionMission, productFeatures, comparison, countries, heroFor } from '../data/content';
 
-const hero = heroFor('about', {
-  eyebrow: 'About us',
-  title: 'Three decades of induction expertise',
-  subtitle: `Since ${company.established}, ${company.name} has designed and built induction systems that heat, harden, melt and weld metal for manufacturers across Asia and the Gulf.`,
-});
+const hero = heroFor('about', { title: 'About Supertherm' });
 
 const rndTeams = ['Electronics', 'Electrical', 'Automation', 'Mechanical', 'Metallurgical'];
+// TODO(content): confirm these years and events with the company before going live.
 const timeline = [
-  { year: '1994', title: 'Founded', text: 'Supertherm begins building induction heating power sources for Indian industry.' },
+  { year: String(company.established), title: 'Founded', text: 'Supertherm begins building induction heating power sources for Indian industry.' },
   { year: '2005', title: 'Melting division', text: 'Expanded into ferrous and non-ferrous melting and holding furnaces.' },
-  { year: '2013', title: 'IGBT era', text: 'Adopted solid-state IGBT sources up to 750 KW for higher efficiency.' },
-  { year: '2020', title: 'Global reach', text: '1000+ machines delivered across nine countries in Asia and the Gulf.' },
+  { year: '2013', title: 'IGBT power sources', text: 'Moved to solid-state IGBT power sources up to 750 kW.' },
+  { year: '2020', title: 'Nine countries', text: 'More than 1000 machines delivered across Asia and the Gulf.' },
 ];
 const glance = [
   ['Founded', String(company.established)],
-  ['Head office', 'Bahadurgarh, Haryana'],
-  ['Power range', 'Up to 750 KW'],
-  ['Technology', 'IGBT solid-state'],
-  ['Countries served', '9 and growing'],
-  ['Support', '24 / 7'],
+  ['Head office and works', 'Bahadurgarh, Haryana'],
+  ['Power range', 'Up to 750 kW (melting), 2000 kW (forging)'],
+  ['Technology', 'IGBT and thyristor power sources'],
+  ['Countries served', String(countries.length)],
+  ['Service line', '24 hours, 365 days'],
 ];
 ---
 
-<Layout title={`About — ${company.name}`} description="Three decades engineering induction heating equipment in-house — from R&D to lifetime service.">
-  <PageHero eyebrow={hero.eyebrow} title={hero.title} subtitle={hero.subtitle} />
+<Layout
+  title="About Supertherm: 30+ Years in Induction Heating"
+  description={`Induction heating equipment designed and built in Bahadurgarh, Haryana since ${company.established}. In-house R&D, manufacturing, operator training and lifetime service.`}
+>
+  <PageHero title={hero.title} subtitle={hero.subtitle} />
 
   <!-- Story -->
-  <section class="py-24">
-    <div class="mx-auto grid w-full max-w-7xl items-start gap-12 px-5 sm:px-6 lg:grid-cols-[1.4fr_0.9fr]">
+  <section class="py-20 sm:py-24">
+    <div class="mx-auto grid w-full max-w-7xl items-start gap-12 px-5 sm:px-6 lg:grid-cols-[1.3fr_1fr]">
       <div>
-        <SectionHeading eyebrow="Our story" title="Engineering that stays<br />on the shop floor with you">
-          <span class="block">
-            We are a world-class manufacturer of induction heating equipment — specialising in
-            induction hardening, billet and bar heating, melting power sources up to 750 KW,
-            high-frequency welding, annealing and brazing.
-          </span>
+        <SectionHeading title="We build the machine, and we stay with it">
+          Supertherm makes induction heating equipment: hardening machines, billet and bar heaters,
+          melting power sources up to 750 kW, high-frequency welders, and annealing and brazing systems.
         </SectionHeading>
-        <p class="mt-6 leading-8 text-muted" data-reveal>
-          What sets us apart isn't just the machines — it's the team behind them. Our in-house R&D
-          group spans five engineering disciplines, so every coil, power source and control system
-          is designed for your exact process. And because we build it, we can support it — around
-          the clock, with genuine spare parts and hands-on operator training.
+        <p class="mt-6 max-w-2xl leading-8 text-muted" data-reveal>
+          Our R&D team covers five engineering disciplines, so the coil, power source and controls are
+          designed for your process rather than picked from a catalogue. Because we build it, we can
+          service it: the support line runs around the clock, spare parts are genuine, and we train your
+          operators on site.
         </p>
-        <div class="mt-8 flex flex-col gap-3" data-reveal>
-          {['Designed & built in-house', 'Genuine spare parts', 'Lifetime service support'].map((b) => (
-            <div class="flex items-center gap-2.5 text-[0.95rem]">
-              <Icon name="check" class="h-[1.15rem] w-[1.15rem] text-molten-400" />{b}
-            </div>
-          ))}
-        </div>
       </div>
 
-      <aside class="card card-glow overflow-hidden" data-reveal="right">
-        <div class="aspect-[16/10] overflow-hidden">
-          <img src={aboutImages.primary} alt="Supertherm manufacturing facility" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105" />
+      <aside class="card" data-reveal>
+        <img
+          src={aboutImages.primary}
+          alt="Supertherm works at Bahadurgarh"
+          width="500"
+          height="500"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[16/10] w-full object-cover"
+        />
+        <div class="p-7">
+          <h2 class="font-display text-[1.1rem] font-semibold">At a glance</h2>
+          <dl class="mt-3">
+            {glance.map(([k, v]) => (
+              <div class="flex justify-between gap-4 border-b border-line py-3 text-[0.93rem] last:border-0">
+                <dt class="text-muted">{k}</dt>
+                <dd class="text-right font-semibold">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <h3 class="mx-8 mb-5 mt-6 text-[1.1rem]">At a glance</h3>
-        <ul class="mx-8 flex flex-col pb-6">
-          {glance.map(([k, v], i) => (
-            <li class:list={['flex justify-between gap-4 py-3.5 text-[0.92rem]', i < glance.length - 1 && 'border-b border-line']}>
-              <span class="text-muted">{k}</span><strong class="text-right text-fg">{v}</strong>
-            </li>
-          ))}
-        </ul>
       </aside>
     </div>
   </section>
 
   <StatStrip />
 
+  <!-- Milestones: the line fills as you scroll, each point lights up as it is reached -->
+  <section class="py-20 sm:py-24">
+    <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
+      <SectionHeading title="Milestones" />
+      <ol class="timeline relative mt-12 max-w-3xl" data-timeline>
+        <span class="track" aria-hidden="true"><span class="fill" data-timeline-fill></span></span>
+        {timeline.map((t) => (
+          <li class="milestone" data-milestone>
+            <span class="dot" data-milestone-dot aria-hidden="true"></span>
+            <p class="year font-display">{t.year}</p>
+            <h3 class="mt-1 text-[1.25rem] font-semibold">{t.title}</h3>
+            <p class="mt-1.5 max-w-xl leading-7 text-muted">{t.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <!-- Vision & Mission -->
-  <section class="py-24">
-    <div class="mx-auto grid w-full max-w-7xl gap-6 px-5 sm:px-6 md:grid-cols-2">
-      <div class="card card-glow p-8" data-reveal>
-        <span class="grid h-12 w-12 place-items-center rounded-xl border border-molten-300/25 bg-molten-500/10">
-          <Icon name="spark" class="h-6 w-6 text-molten-300" />
-        </span>
-        <h3 class="mt-5 font-display text-[1.4rem] font-bold">Our Vision</h3>
-        <p class="mt-3 text-[1.05rem] leading-8 text-muted">{visionMission.vision}</p>
+  <section class="border-y border-line bg-ink-2 py-20 sm:py-24">
+    <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-6 md:grid-cols-2">
+      <div data-reveal>
+        <h2 class="border-b border-molten-500 pb-3 font-display text-[1.1rem] font-semibold">Our vision</h2>
+        <p class="mt-5 font-display text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight">{visionMission.vision}</p>
       </div>
-      <div class="card card-glow p-8" data-reveal style="--reveal-delay:100ms">
-        <span class="grid h-12 w-12 place-items-center rounded-xl border border-molten-300/25 bg-molten-500/10">
-          <Icon name="chip" class="h-6 w-6 text-molten-300" />
-        </span>
-        <h3 class="mt-5 font-display text-[1.4rem] font-bold">Our Mission</h3>
-        <p class="mt-3 text-[1.05rem] leading-8 text-muted">{visionMission.mission}</p>
+      <div data-reveal style="--reveal-delay:80ms">
+        <h2 class="border-b border-molten-500 pb-3 font-display text-[1.1rem] font-semibold">Our mission</h2>
+        <p class="mt-5 font-display text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight">{visionMission.mission}</p>
       </div>
     </div>
   </section>
 
   <!-- Product features -->
-  <section class="border-y border-line bg-gradient-to-b from-ink-2 to-ink py-24">
+  <section class="py-20 sm:py-24">
     <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-      <SectionHeading eyebrow="Engineering edge" title="Product features that <span class='text-gradient'>benefit customers</span>">
-        Every Supertherm machine is built to deliver measurable gains on the shop floor.
-      </SectionHeading>
-      <ul class="mt-12 grid grid-cols-1 gap-x-8 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        {productFeatures.map((f, i) => (
-          <li class="flex items-start gap-3 text-[0.95rem]" data-reveal style={`--reveal-delay:${(i % 3) * 60}ms`}>
-            <Icon name="check" class="mt-0.5 h-[1.15rem] w-[1.15rem] shrink-0 text-molten-400" />
-            <span>{f}</span>
+      <SectionHeading title="What every machine gives you" />
+      <ul class="mt-10 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+        {productFeatures.map((f) => (
+          <li class="flex items-start gap-3 border-b border-line py-3.5 text-[0.96rem]">
+            <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-accent" />
+            <span>{si(f)}</span>
           </li>
         ))}
       </ul>
@@ -116,87 +125,62 @@ const glance = [
   </section>
 
   <!-- Comparison table -->
-  <section class="py-24">
+  <section class="border-y border-line bg-ink-2 py-20 sm:py-24">
     <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-      <SectionHeading align="center" eyebrow="Why induction" title="Induction vs <span class='text-gradient'>conventional heating</span>">
-        The numbers behind lower running cost, less scale loss and cleaner production.
+      <SectionHeading title="Induction against oil and gas firing">
+        Running cost, scale loss and start-up time for billet heating.
       </SectionHeading>
-      <div class="mt-12 overflow-x-auto rounded-2xl border border-line" data-reveal>
-        <table class="w-full border-collapse text-left text-[0.9rem] [font-variant-numeric:tabular-nums]">
+      <div class="mt-10 overflow-x-auto rounded-lg border border-line" data-reveal>
+        <table class="w-full border-collapse text-left text-[0.92rem] [font-variant-numeric:tabular-nums]">
+          <caption class="sr-only">Induction billet heater compared with oil-fired and gas-fired furnaces</caption>
           <thead>
-            <tr class="bg-white/[0.03]">
+            <tr class="bg-ink-3">
               {comparison.headers.map((h, i) => (
-                <th class:list={['whitespace-nowrap border-b border-line px-5 py-3.5 font-display text-[0.85rem] font-semibold', i === 1 ? 'text-molten-300' : 'text-fg']}>{h}</th>
+                <th scope="col" class:list={['whitespace-nowrap border-b border-line px-5 py-3.5 font-display font-semibold', i === 1 && 'text-accent']}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {comparison.rows.map((row) => (
-              <tr class="transition-colors hover:bg-white/[0.02]">
-                {row.map((cell, ci) => (
-                  <td class:list={[
-                    'border-b border-line/60 px-5 py-3.5',
-                    ci === 0 ? 'font-medium text-fg' : ci === 1 ? 'font-semibold text-molten-200' : 'text-muted',
-                  ]}>{cell}</td>
-                ))}
+              <tr>
+                {row.map((cell, ci) =>
+                  ci === 0 ? (
+                    <th scope="row" class="border-b border-line px-5 py-3.5 font-medium">{cell}</th>
+                  ) : (
+                    <td class:list={['border-b border-line px-5 py-3.5', ci === 1 ? 'font-semibold' : 'text-muted']}>{cell}</td>
+                  )
+                )}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="mt-4 text-center text-[0.8rem] text-faint">Indicative figures for billet heating; actual results vary by part and process.</p>
-    </div>
-  </section>
-
-  <!-- Timeline -->
-  <section class="border-y border-line bg-gradient-to-b from-ink-2 to-ink py-24">
-    <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-      <SectionHeading align="center" eyebrow="Milestones" title="A track record <span class='text-gradient'>forged over time</span>" />
-      <div class="mt-14 grid gap-5">
-        {timeline.map((t, i) => (
-          <div class="grid grid-cols-[4rem_1.5rem_1fr] items-start gap-4 sm:grid-cols-[6rem_1.5rem_1fr]" data-reveal style={`--reveal-delay:${i * 90}ms`}>
-            <div class="pt-0.5 font-display font-bold text-molten-300">{t.year}</div>
-            <div class="relative mx-auto mt-1.5 h-3.5 w-3.5 rounded-full bg-molten-500 shadow-[0_0_0_4px_rgba(247,63,0,0.15)]">
-              {i < timeline.length - 1 && <span class="absolute left-1/2 top-4 h-[calc(100%+1.25rem)] w-px -translate-x-1/2 bg-line"></span>}
-            </div>
-            <div class="rounded-2xl border border-line bg-gradient-to-b from-white/[0.03] to-transparent px-6 py-5">
-              <h3 class="text-[1.1rem]">{t.title}</h3>
-              <p class="mt-1.5 text-[0.92rem] leading-[1.6] text-muted">{t.text}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+      <p class="mt-4 text-[0.85rem] text-faint">Indicative figures for billet heating; actual results vary by part and process.</p>
     </div>
   </section>
 
   <!-- R&D -->
-  <section class="py-24">
-    <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-      <SectionHeading eyebrow="In-house R&D" title="Five disciplines, one roof">
-        Cross-functional engineering means faster problem-solving and machines tuned to your metallurgy.
+  <section class="py-20 sm:py-24">
+    <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:gap-20">
+      <SectionHeading title="Five engineering disciplines under one roof">
+        So problems get solved by the people who designed the machine.
       </SectionHeading>
-      <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
-        {rndTeams.map((r, i) => (
-          <div class="card flex items-center gap-3 px-6 py-6 font-display font-semibold transition-transform duration-300 hover:-translate-y-1 hover:border-molten-400" data-reveal style={`--reveal-delay:${i * 70}ms`}>
-            <Icon name="rnd" class="h-6 w-6 shrink-0 text-molten-300" /><span>{r}</span>
-          </div>
-        ))}
-      </div>
+      <ul class="border-b border-line" data-reveal>
+        {rndTeams.map((r) => <li class="border-t border-line py-4 font-display text-[1.2rem] font-semibold">{r}</li>)}
+      </ul>
     </div>
   </section>
 
-  <!-- Why -->
-  <section class="border-y border-line bg-gradient-to-b from-ink-2 to-ink py-24">
+  <!-- Support -->
+  <section class="border-t border-line bg-ink-2 py-20 sm:py-24">
     <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-      <SectionHeading eyebrow="Why Supertherm" title="What you can count on" />
-      <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <SectionHeading title="After the machine ships" />
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
         {advantages.map((a, i) => (
-          <div class="card card-glow p-8" data-tilt data-reveal style={`--reveal-delay:${i * 80}ms`}>
-            <span class="grid h-12 w-12 place-items-center rounded-[0.85rem] border border-molten-300/[0.22] bg-gradient-to-br from-molten-300/[0.16] to-molten-500/[0.06]">
-              <Icon name={a.icon} class="h-[1.6rem] w-[1.6rem] text-molten-300" />
-            </span>
-            <h3 class="mt-[1.1rem] text-[1.15rem]">{a.title}</h3>
-            <p class="mt-2 text-[0.92rem] leading-[1.6] text-muted">{a.text}</p>
+          <div class="card p-7" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <Icon name={a.icon} class="h-6 w-6 text-accent" />
+            <h3 class="mt-4 text-[1.2rem] font-semibold">{a.title}</h3>
+            <p class="mt-2 text-[0.95rem] leading-[1.65] text-muted">{a.text}</p>
           </div>
         ))}
       </div>
@@ -205,3 +189,57 @@ const glance = [
 
   <CtaBand />
 </Layout>
+
+<style>
+  /* Track on the left; the fill grows from the top as the page scrolls. */
+  .timeline { padding-left: 2.75rem; }
+  .track {
+    position: absolute;
+    left: 0.6rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: rgb(var(--c-line));
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+    background: rgb(var(--c-molten-500));
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .milestone { position: relative; padding-bottom: 3rem; }
+  .milestone:last-child { padding-bottom: 0; }
+  .dot {
+    position: absolute;
+    left: -2.75rem;
+    top: 0.3rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: 0.0625rem;
+    border-radius: 50%;
+    border: 2px solid rgb(var(--c-line));
+    background: rgb(var(--c-ink));
+    transition: border-color 0.3s, background-color 0.3s, transform 0.3s;
+  }
+  .year {
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgb(var(--c-faint));
+    transition: color 0.3s;
+  }
+  .milestone h3,
+  .milestone p:last-child { transition: opacity 0.4s, transform 0.4s; }
+
+  /* Before the fill reaches a milestone it waits, dimmed */
+  :global(.js) .milestone:not(.is-reached) h3,
+  :global(.js) .milestone:not(.is-reached) p:last-child { opacity: 0.35; transform: translateX(-6px); }
+
+  .milestone:global(.is-reached) .dot {
+    border-color: rgb(var(--c-molten-500));
+    background: rgb(var(--c-molten-500));
+    transform: scale(1.1);
+  }
+  .milestone:global(.is-reached) .year { color: rgb(var(--c-molten-400)); }
+  :global(html.light) .milestone:global(.is-reached) .year { color: rgb(var(--c-molten-600)); }
+</style>

@@ -1,5 +1,5 @@
 ---
-import { nav, company } from '../data/site';
+import { nav, company } from '../data/content';
 import Logo from './Logo.astro';
 import Toolbar from './Toolbar.astro';
 const path = Astro.url.pathname;
@@ -8,7 +8,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <header
   data-header
-  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background,border-color,backdrop-filter] duration-[400ms] [&.is-scrolled]:border-line [&.is-scrolled]:bg-ink/70 [&.is-scrolled]:backdrop-blur-xl"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background,border-color,backdrop-filter] duration-[400ms] [&.is-scrolled]:border-line [&.is-scrolled]:bg-ink/95 [&.is-scrolled]:backdrop-blur"
 >
   <div data-topbar class="mx-auto flex h-[4.75rem] w-full max-w-[1700px] items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16">
     <Logo />
@@ -18,9 +18,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         nav.map((item) => (
           <a
             href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
-              'heat-underline text-[0.92rem] font-medium transition-colors',
-              isActive(item.href) ? 'text-fg [&::after]:w-full' : 'text-muted hover:text-fg',
+              'border-b-2 py-1 text-[0.92rem] font-medium transition-colors',
+              isActive(item.href) ? 'border-molten-500 text-fg' : 'border-transparent text-muted hover:text-fg',
             ]}
           >
             {item.label}
@@ -31,16 +32,17 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
     <div class="flex items-center gap-3">
       <Toolbar class="hidden lg:flex" />
-      <a href={`tel:${company.phoneRaw}`} class="hidden items-center gap-2 text-[0.85rem] font-medium text-muted xl:inline-flex">
-        <span class="h-2 w-2 animate-[pulse-ring_1.8s_infinite] rounded-full bg-emerald-400"></span>
+      <a href={`tel:${company.phoneRaw}`} class="hidden whitespace-nowrap text-[0.85rem] font-medium text-muted hover:text-fg xl:inline">
         {company.phone}
       </a>
-      <a href="/contact" class="btn btn-primary px-4 py-2 text-[0.85rem]" data-magnetic="0.3">Get a Quote</a>
+      <a href="/contact" class="btn btn-primary px-4 py-2 text-[0.85rem]">Get a quote</a>
 
       <button
         data-nav-toggle
-        class="grid h-11 w-11 place-content-center gap-[5px] rounded-xl border border-line bg-white/[0.02] lg:hidden [&.is-open>span:nth-child(1)]:translate-y-[7px] [&.is-open>span:nth-child(1)]:rotate-45 [&.is-open>span:nth-child(2)]:opacity-0 [&.is-open>span:nth-child(3)]:-translate-y-[7px] [&.is-open>span:nth-child(3)]:-rotate-45"
-        aria-label="Toggle menu"
+        aria-controls="nav-panel"
+        aria-expanded="false"
+        class="grid h-11 w-11 place-content-center gap-[5px] rounded-md border border-line lg:hidden [&.is-open>span:nth-child(1)]:translate-y-[7px] [&.is-open>span:nth-child(1)]:rotate-45 [&.is-open>span:nth-child(2)]:opacity-0 [&.is-open>span:nth-child(3)]:-translate-y-[7px] [&.is-open>span:nth-child(3)]:-rotate-45"
+        aria-label="Menu"
       >
         <span class="block h-0.5 w-5 bg-fg transition-transform"></span>
         <span class="block h-0.5 w-5 bg-fg transition-opacity"></span>
@@ -51,17 +53,19 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   <!-- Mobile panel -->
   <div
+    id="nav-panel"
     data-nav-panel
-    class="fixed inset-x-0 top-[4.75rem] flex -translate-y-[120%] flex-col gap-1 border-b border-line bg-ink/[0.97] p-6 backdrop-blur-xl transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [&.is-open]:translate-y-0 lg:hidden"
+    class="invisible fixed inset-x-0 top-[4.75rem] flex -translate-y-4 flex-col gap-1 border-b border-line bg-ink p-6 opacity-0 transition-[opacity,transform,visibility] duration-300 [&.is-open]:visible [&.is-open]:translate-y-0 [&.is-open]:opacity-100 lg:hidden"
   >
     <nav class="flex flex-col" aria-label="Mobile">
       {
         nav.map((item) => (
           <a
             href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
               'border-b border-line px-1 py-3.5 font-display text-xl font-semibold',
-              isActive(item.href) ? 'text-molten-300' : 'text-muted',
+              isActive(item.href) ? 'text-fg' : 'text-muted',
             ]}
           >
             {item.label}
@@ -69,7 +73,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         ))
       }
     </nav>
-    <a href="/contact" class="btn btn-primary mt-5 justify-center">Get a Quote</a>
+    <a href="/contact" class="btn btn-primary mt-5 justify-center">Get a quote</a>
     <Toolbar class="mt-4 justify-center" />
     <a href={`tel:${company.phoneRaw}`} class="mt-3.5 text-center text-[0.9rem] text-muted">{company.phone}</a>
   </div>

@@ -2,68 +2,54 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { company, products } from '../data/site';
-import { heroFor } from '../data/content';
+import { company, products, heroFor } from '../data/content';
 
-const hero = heroFor('contact', {
-  eyebrow: 'Contact',
-  title: "Let's engineer your heat",
-  subtitle: 'Tell us about your part and process — our engineers will get back with the right induction solution.',
-});
+const hero = heroFor('contact', { title: 'Contact us' });
 
 const waNumber = company.phoneRaw.replace(/[^0-9]/g, '');
 
 const inputCls =
-  'w-full rounded-xl border border-line bg-ink px-4 py-3.5 text-[0.95rem] text-fg placeholder:text-faint transition-[border-color,box-shadow] duration-200 focus:border-molten-400 focus:outline-none focus:ring-[3px] focus:ring-molten-500/15';
+  'w-full rounded-md border border-line bg-ink px-4 py-3 text-[0.95rem] text-fg placeholder:text-faint focus:border-molten-400 focus:outline-none';
 ---
 
-<Layout title={`Contact — ${company.name}`} description="Talk to Supertherm's engineers. Call, email or send an enquiry about induction hardening, forging, melting or welding systems.">
-  <PageHero eyebrow={hero.eyebrow} title={hero.title} subtitle={hero.subtitle} />
+<Layout
+  title="Contact Supertherm: Induction Machine Enquiry"
+  description={`Call ${company.phone} or send an enquiry about induction forging, hardening, melting or HF welding machines. 24-hour service line ${company.support}.`}
+>
+  <PageHero title={hero.title} subtitle={hero.subtitle} />
 
   <section class="py-20">
-    <div class="mx-auto grid w-full max-w-7xl items-start gap-8 px-5 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
-      <!-- info cards -->
-      <div class="flex flex-col gap-4">
-        {[
-          { href: `tel:${company.phoneRaw}`, icon: 'phone', label: 'Sales', value: company.phone, glow: true },
-          { href: `tel:${company.supportRaw}`, icon: 'support', label: '24/7 Support', value: company.support, glow: true },
-          { href: `mailto:${company.email}`, icon: 'mail', label: 'Email', value: company.email, glow: true },
-        ].map((c, i) => (
-          <a href={c.href} class="card card-glow flex items-center gap-4 p-6" data-tilt data-reveal style={`--reveal-delay:${i * 70}ms`}>
-            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-[0.85rem] border border-molten-300/[0.22] bg-gradient-to-br from-molten-300/[0.16] to-molten-500/[0.06]">
-              <Icon name={c.icon} class="h-6 w-6 text-molten-300" />
-            </span>
-            <div class="min-w-0">
-              <span class="block text-[0.78rem] uppercase tracking-[0.12em] text-faint">{c.label}</span>
-              <strong class="block break-words text-[1.02rem]">{c.value}</strong>
+    <div class="mx-auto grid w-full max-w-7xl items-start gap-12 px-5 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
+      <!-- How to reach us -->
+      <div data-reveal>
+        <dl class="border-t border-line">
+          {[
+            { href: `tel:${company.phoneRaw}`, label: 'Sales', value: company.phone },
+            { href: `tel:${company.supportRaw}`, label: 'Service line, 24 hours', value: company.support },
+            { href: `mailto:${company.email}`, label: 'Email', value: company.email },
+          ].map((c) => (
+            <div class="border-b border-line py-5">
+              <dt class="text-[0.88rem] text-faint">{c.label}</dt>
+              <dd class="mt-1"><a href={c.href} class="break-words font-display text-[1.25rem] font-semibold hover:text-accent">{c.value}</a></dd>
             </div>
-          </a>
-        ))}
-
-        <div class="card flex items-center gap-4 p-6" data-reveal style="--reveal-delay:210ms">
-          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-[0.85rem] border border-molten-300/[0.22] bg-gradient-to-br from-molten-300/[0.16] to-molten-500/[0.06]">
-            <Icon name="pin" class="h-6 w-6 text-molten-300" />
-          </span>
-          <div>
-            <span class="block text-[0.78rem] uppercase tracking-[0.12em] text-faint">Head office</span>
-            <strong class="block text-[1.02rem]">{company.address.line1}</strong>
-            <p class="mt-0.5 text-[0.9rem] text-muted">{company.address.line2}</p>
+          ))}
+          <div class="border-b border-line py-5">
+            <dt class="text-[0.88rem] text-faint">Head office and works</dt>
+            <dd class="mt-1 leading-7">
+              <address class="not-italic">{company.address.line1}<br />{company.address.line2}, {company.address.country}</address>
+            </dd>
           </div>
-        </div>
-
-        <div class="flex items-center gap-4 rounded-2xl border border-molten-300/25 bg-gradient-to-br from-molten-500/[0.08] to-transparent p-6" data-reveal style="--reveal-delay:280ms">
-          <Icon name="clock" class="h-[1.6rem] w-[1.6rem] shrink-0 text-molten-300" />
-          <div>
-            <strong>Mon–Sat · 9:00–18:00 IST</strong>
-            <p class="mt-0.5 text-[0.88rem] text-muted">Emergency service line open 24/7</p>
+          <div class="border-b border-line py-5">
+            <dt class="text-[0.88rem] text-faint">Office hours</dt>
+            <dd class="mt-1">Monday to Saturday, 9:00 to 18:00 IST. The service line is open 24 hours.</dd>
           </div>
-        </div>
+        </dl>
       </div>
 
       <!-- form -->
-      <div class="card card-glow p-9" data-reveal="right">
-        <h2 class="text-[1.6rem]">Send an enquiry</h2>
-        <p class="mt-2 text-muted">We typically respond within one business day.</p>
+      <div class="card p-6 sm:p-9" data-reveal>
+        <h2 class="font-display text-[1.6rem] font-bold">Send an enquiry</h2>
+        <p class="mt-2 text-muted">An engineer usually replies within one working day.</p>
 
         <form class="mt-7 flex flex-col gap-[1.1rem]" data-contact-form data-wa={waNumber}>
           <div class="flex flex-col gap-[0.45rem]">
@@ -98,7 +84,7 @@ const inputCls =
                   <option value="Other">Other / not sure</option>
                 </select>
                 <svg
-                  class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-molten-300"
+                  class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-faint"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -113,15 +99,15 @@ const inputCls =
             </div>
           </div>
           <div class="flex flex-col gap-[0.45rem]">
-            <label for="message" class="text-[0.85rem] font-medium text-muted">Tell us about your part &amp; process</label>
-            <textarea id="message" name="message" rows="4" placeholder="Part, material, tonnage, cycle time, quantity…" class={`${inputCls} resize-y`}></textarea>
+            <label for="message" class="text-[0.85rem] font-medium text-muted">Your part and process</label>
+            <textarea id="message" name="message" rows="4" placeholder="Part, material, weight, output per hour, quantity" class={`${inputCls} resize-y`}></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary mt-2 justify-center" data-magnetic="0.3">
-            Send enquiry via WhatsApp <Icon name="arrow" class="h-[1.15rem] w-[1.15rem]" />
+          <button type="submit" class="btn btn-primary mt-2 justify-center">
+            Send enquiry on WhatsApp <Icon name="arrow" class="h-[1.15rem] w-[1.15rem]" />
           </button>
-          <p class="text-center text-[0.8rem] text-faint">Opens WhatsApp with your details pre-filled — or call {company.phone}.</p>
-          <p class="text-center text-[0.85rem] text-molten-200" data-form-note hidden></p>
+          <p class="text-center text-[0.85rem] text-faint">Opens WhatsApp with your details filled in. Or call {company.phone}.</p>
+          <p class="text-center text-[0.9rem]" data-form-note role="status" hidden></p>
         </form>
       </div>
     </div>
@@ -138,7 +124,7 @@ const inputCls =
     if (!form.reportValidity()) return;
     const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
     const text = [
-      'New enquiry — Supertherm Corporations',
+      'New enquiry for Supertherm Corporations',
       `Name: ${d.name || ''}`,
       `Email: ${d.email || ''}`,
       `Phone: ${d.phone || ''}`,
@@ -150,8 +136,7 @@ const inputCls =
     window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     if (note) {
       note.hidden = false;
-      note.textContent = 'Opening WhatsApp to send your enquiry…';
-      note.className = 'text-center text-[0.9rem] text-emerald-400';
+      note.textContent = 'Opening WhatsApp with your enquiry. Press send there to reach us.';
     }
   });
 </script>

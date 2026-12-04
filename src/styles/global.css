@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/*  Supertherm design tokens — dark industrial + molten glow          */
+/*  Supertherm design tokens: dark industrial, molten-orange accent   */
 /* ------------------------------------------------------------------ */
 :root {
   /* Semantic colors as RGB triplets (space-separated) so Tailwind utilities
@@ -86,10 +84,10 @@ html.light {
   color: rgb(var(--c-fg));
 }
 
-/* Transparent top bar sits over the dark hero → keep its text light until
-   scrolled. Scoped to [data-topbar] only, so the open mobile panel (which has
-   its own solid background) keeps normal theme contrast. */
-[data-header]:not(.is-scrolled) [data-topbar] {
+/* On the home page the transparent top bar sits over the dark photo hero, so
+   its text stays light until scrolled. Scoped to [data-topbar] only, so the
+   open mobile panel (solid background) keeps normal theme contrast. */
+.has-dark-hero [data-header]:not(.is-scrolled) [data-topbar] {
   --c-fg: 244 244 246;
   --c-muted: 202 202 212;
   --c-faint: 150 150 162;
@@ -153,12 +151,9 @@ body { top: 0 !important; position: static !important; }
     color: var(--color-faint);
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: var(--color-ink); }
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(var(--color-molten-600), var(--color-molten-400));
-    border-radius: 99px;
+  :focus-visible {
+    outline: 2px solid var(--color-molten-400);
+    outline-offset: 3px;
   }
 }
 
@@ -173,195 +168,131 @@ body { top: 0 !important; position: static !important; }
     padding-inline: 1.5rem;
   }
 
-  .text-gradient {
-    background: linear-gradient(120deg, var(--color-molten-300), var(--color-ember) 40%, var(--color-molten-500));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
     font-weight: 600;
     font-size: 0.95rem;
-    padding: 0.9rem 1.6rem;
-    border-radius: 999px;
-    transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), background 0.3s;
-    will-change: transform;
+    padding: 0.85rem 1.4rem;
+    border-radius: 6px;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   }
 
+  /* Solid molten. Dark text keeps contrast above 6:1 on the orange. */
   .btn-primary {
     color: #1a0a00;
-    background: linear-gradient(120deg, var(--color-molten-300), var(--color-molten-500));
-    box-shadow: 0 10px 30px -10px rgba(247, 93, 2, 0.6);
+    background: var(--color-molten-500);
   }
-  .btn-primary:hover {
-    box-shadow: 0 16px 45px -8px rgba(247, 93, 2, 0.75);
-  }
+  .btn-primary:hover { background: var(--color-molten-400); }
 
   .btn-ghost {
-    /* read --c-fg directly (not the root-resolved alias) so it responds to
-       [data-ondark] on the hero and to the light/dark theme */
+    /* read --c-fg directly so it responds to [data-ondark] and the theme */
     color: rgb(var(--c-fg));
     border: 1px solid rgb(var(--c-line));
-    background: rgba(255, 255, 255, 0.02);
   }
-  .btn-ghost:hover {
-    border-color: var(--color-molten-400);
-    color: var(--color-molten-200);
-  }
+  .btn-ghost:hover { border-color: var(--color-molten-400); }
 
-  /* Glass / bordered card surface */
+  /* Flat bordered surface */
   .card {
     position: relative;
-    background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+    background: var(--color-panel);
     border: 1px solid var(--color-line);
-    border-radius: 1.25rem;
+    border-radius: 8px;
     overflow: hidden;
   }
 
-  .card-glow::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(130deg, transparent 40%, var(--color-molten-400), transparent 70%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.5s;
-    /* Decorative border-glow must never intercept clicks on card content */
-    pointer-events: none;
-  }
-  .card-glow:hover::before { opacity: 1; }
-
+  /* Small label above a heading */
   .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+    display: inline-block;
     font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-molten-300);
+    color: var(--color-molten-400);
   }
-  .eyebrow::before {
-    content: '';
-    width: 1.75rem;
-    height: 1px;
-    background: linear-gradient(90deg, var(--color-molten-500), transparent);
-  }
+  html.light .eyebrow { color: var(--color-molten-600); }
 
-  /* Subtle grid / noise backdrop */
-  .bg-grid {
-    background-image:
-      linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
+  /* Accent colour for text; deeper orange on the light theme for contrast */
+  .text-accent { color: var(--color-molten-400); }
+  html.light .text-accent { color: var(--color-molten-600); }
 
-  .heat-underline {
-    position: relative;
+  /* Text link: underline that thickens on hover */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s;
   }
-  .heat-underline::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: -6px;
-    height: 3px; width: 0;
-    background: linear-gradient(90deg, var(--color-molten-400), var(--color-ember));
-    border-radius: 2px;
-    transition: width 0.4s var(--ease-out-expo);
+  .link:hover { text-decoration-thickness: 2px; text-decoration-color: var(--color-molten-400); }
+
+  /* Logo wall: white cells (logos are on white) in a hairline grid */
+  .logo-wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--color-line);
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    overflow: hidden;
   }
-  .heat-underline:hover::after { width: 100%; }
+  .logo-wall li {
+    background: #fff;
+    aspect-ratio: 3 / 2;
+    display: grid;
+    place-items: center;
+    padding: 12%;
+    min-width: 0;
+  }
+  .logo-wall img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0.8;
+    transition: filter 0.3s, opacity 0.3s;
+  }
+  .logo-wall li:hover img { filter: none; opacity: 1; }
+  @media (min-width: 640px) { .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .logo-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  /* Testimonials: rule on top, quote, name */
+  .quotes { display: grid; gap: 2.5rem; }
+  .quotes li { border-top: 1px solid var(--color-molten-500); padding-top: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+  .quotes blockquote { font-size: 1.08rem; line-height: 1.6; }
+  .quotes p { font-family: var(--font-display); font-weight: 600; }
+  @media (min-width: 1000px) { .quotes { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
 }
 
 /* ------------------------------------------------------------------ */
-/*  Animation primitives (driven by IntersectionObserver in Layout)   */
+/*  Entrance: a short fade and rise, once, driven by IntersectionObserver */
 /* ------------------------------------------------------------------ */
 /* Guarded behind html.js so content stays visible if JS fails to load */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .js [data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
-}
-.js [data-reveal='scale'] { transform: scale(0.94); }
-.js [data-reveal='scale'].is-visible { transform: scale(1); }
-.js [data-reveal='left'] { transform: translateX(-40px); }
-.js [data-reveal='left'].is-visible { transform: translateX(0); }
-.js [data-reveal='right'] { transform: translateX(40px); }
-.js [data-reveal='right'].is-visible { transform: translateX(0); }
-
-/* Molten glow blobs */
-@keyframes float-glow {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(0, -24px, 0) scale(1.08); }
-}
-.glow-blob {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(70px);
-  opacity: 0.55;
-  animation: float-glow 12s ease-in-out infinite;
-  pointer-events: none;
+  transform: none;
 }
 
-@keyframes pulse-ring {
-  0% { transform: scale(0.85); opacity: 0.7; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 32s linear infinite;
-}
-.marquee-track:hover { animation-play-state: paused; }
-
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
-
-@keyframes ken-burns {
-  from { transform: scale(1.05); }
-  to { transform: scale(1.16); }
-}
-
-@keyframes scroll-cue {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(14px); opacity: 0; }
-}
-
-/* Hero banner crossfade slides */
+/* Hero photo crossfade */
 .hero-slide {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   opacity: 0;
-  transform: scale(1.05);
-  transition: opacity 1.4s ease;
+  transition: opacity 1.2s ease;
 }
-.hero-slide.active {
-  opacity: 1;
-  animation: ken-burns 8s ease-out forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-slide.active { animation: none; transform: scale(1.05); }
-}
+.hero-slide.active { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

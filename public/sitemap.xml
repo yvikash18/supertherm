@@ -1,38 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.superthermcorporations.com/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.superthermcorporations.com/about</loc>
+    <loc>https://www.superthermcorporations.com/products/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/process-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/process-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/process-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/process-5.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.superthermcorporations.com/about/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.superthermcorporations.com/products</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.superthermcorporations.com/contact/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.superthermcorporations.com/gallery</loc>
+    <loc>https://www.superthermcorporations.com/gallery/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g8.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g9.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g13.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g14.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g15.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g16.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g17.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g18.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g19.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.superthermcorporations.com/assets/g20.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.superthermcorporations.com/clients/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.superthermcorporations.com/branches</loc>
+    <loc>https://www.superthermcorporations.com/branches/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.superthermcorporations.com/clients</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.superthermcorporations.com/contact</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
 </urlset>

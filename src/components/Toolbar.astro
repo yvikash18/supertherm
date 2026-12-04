@@ -8,7 +8,6 @@ const { class: className = '' } = Astro.props;
 // Google-Translate language codes → native labels.
 const langs: [string, string][] = [
   ['en', 'English'],
-  ['hi', 'हिन्दी'],
   ['pa', 'ਪੰਜਾਬੀ'],
   ['gu', 'ગુજરાતી'],
   ['mr', 'मराठी'],
@@ -32,12 +31,12 @@ const langs: [string, string][] = [
   <!-- Language -->
   <div class="relative">
     <span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2">
-      <Icon name="globe" class="h-4 w-4 text-molten-300" />
+      <Icon name="globe" class="h-4 w-4 text-muted" />
     </span>
     <select
       data-lang
       aria-label="Select language"
-      class="notranslate cursor-pointer appearance-none rounded-lg border border-line bg-ink/40 py-2 pl-8 pr-7 text-[0.82rem] font-medium text-fg transition-colors hover:border-molten-400 focus:border-molten-400 focus:outline-none"
+      class="notranslate cursor-pointer appearance-none rounded-md border border-line bg-transparent py-2 pl-8 pr-7 text-[0.82rem] font-medium text-fg hover:border-molten-400"
     >
       {langs.map(([code, label]) => <option value={code}>{label}</option>)}
     </select>
@@ -50,7 +49,7 @@ const langs: [string, string][] = [
   <button
     data-theme-toggle
     aria-label="Toggle light or dark theme"
-    class="grid h-9 w-9 place-items-center rounded-lg border border-line text-fg transition-colors hover:border-molten-400 hover:text-molten-300"
+    class="grid h-9 w-9 place-items-center rounded-md border border-line text-fg hover:border-molten-400"
   >
     <span data-theme-icon="sun"><Icon name="sun" class="h-[1.05rem] w-[1.05rem]" /></span>
     <span data-theme-icon="moon"><Icon name="moon" class="h-[1.05rem] w-[1.05rem]" /></span>
