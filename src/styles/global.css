@@ -227,6 +227,20 @@ body { top: 0 !important; position: static !important; }
   }
   .link:hover { text-decoration-thickness: 2px; text-decoration-color: var(--color-molten-400); }
 
+  /* Plate: a card whose top edge lights up in molten orange on hover */
+  .plate::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--color-molten-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .plate:hover::before { transform: scaleX(1); }
+  .plate:hover .plate-icon { color: var(--color-molten-400); }
+
   /* Logo wall: white cells (logos are on white) in a hairline grid */
   .logo-wall {
     display: grid;

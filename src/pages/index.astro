@@ -19,6 +19,20 @@ import {
   heroPhotos,
   aboutImages,
 } from '../data/content';
+
+// Photo for a division panel: the melting furnace for the melting division, the billet heater otherwise.
+const divisionImage = (title: string) =>
+  /melt|furnace|foundry/i.test(title) ? products.find((p) => /melt/i.test(p.slug))?.image : products[0]?.image;
+
+// Countries grouped by region. A country added in the console that is not listed here goes under "Other".
+const REGION_OF: Record<string, string> = {
+  India: 'South Asia', Nepal: 'South Asia', Bhutan: 'South Asia', Bangladesh: 'South Asia', 'Sri Lanka': 'South Asia',
+  Oman: 'Gulf and West Asia', 'Saudi Arabia': 'Gulf and West Asia', Iran: 'Gulf and West Asia', UAE: 'Gulf and West Asia', Qatar: 'Gulf and West Asia',
+  Malaysia: 'Southeast Asia', Vietnam: 'Southeast Asia', Thailand: 'Southeast Asia', Indonesia: 'Southeast Asia',
+};
+const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
+  .map((name) => ({ name, countries: countries.filter((c) => (REGION_OF[c] ?? 'Other') === name) }))
+  .filter((r) => r.countries.length > 0);
 ---
 
 <Layout
@@ -118,15 +132,40 @@ import {
   <!-- ============ DIVISIONS ============ -->
   <section class="py-20 sm:py-24">
     <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-      <SectionHeading title="Two divisions, one works" />
-      <div class="mt-12 grid gap-10 md:grid-cols-2">
-        {divisions.map((d) => (
-          <div data-reveal>
-            <h3 class="border-b border-molten-500 pb-3 text-[1.3rem] font-semibold">{d.title}</h3>
-            <ul class="mt-2 divide-y divide-line">
-              {d.items.map((it) => <li class="py-3 text-[0.98rem]">{it}</li>)}
+      <SectionHeading title="Two divisions, one works">
+        Everything we build, from a single billet heater to a turnkey foundry, comes out of the same
+        works in Bahadurgarh.
+      </SectionHeading>
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {divisions.map((d, i) => (
+          <article class="plate card flex flex-col" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <div class="relative aspect-[16/7] overflow-hidden bg-ink-3">
+              <img
+                src={divisionImage(d.title)}
+                alt=""
+                width="470"
+                height="320"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+              <!-- Darkens the bottom so the title stays readable over the photo -->
+              <div class="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,10,11,0.92)_0%,rgba(10,10,11,0.35)_55%,rgba(10,10,11,0)_100%)]"></div>
+              <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6" data-ondark>
+                <h3 class="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-bold leading-tight">{d.title}</h3>
+                <span class="shrink-0 font-display text-[0.9rem] font-semibold text-molten-400 [font-variant-numeric:tabular-nums]">{d.items.length} products</span>
+              </div>
+            </div>
+            <ul class="grid grid-cols-1 content-start gap-px border-b border-line bg-line sm:grid-cols-2">
+              {d.items.map((it, j) => (
+                <li class="flex items-baseline gap-3 bg-panel px-6 py-3.5 text-[0.96rem]">
+                  <span class="w-6 shrink-0 font-display text-[0.8rem] font-semibold text-accent [font-variant-numeric:tabular-nums]">{String(j + 1).padStart(2, '0')}</span>
+                  <span>{it}</span>
+                </li>
+              ))}
+              {d.items.length % 2 === 1 && <li class="hidden bg-panel sm:block" aria-hidden="true"></li>}
             </ul>
-          </div>
+          </article>
         ))}
       </div>
     </div>
@@ -166,13 +205,34 @@ import {
 
   <!-- ============ COUNTRIES ============ -->
   <section class="border-t border-line py-20 sm:py-24">
-    <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:items-start">
-      <SectionHeading title="Machines running in nine countries">
-        More than 1000 machines delivered across South Asia, Southeast Asia and the Gulf.
-      </SectionHeading>
-      <ul class="grid grid-cols-2 gap-x-8 sm:grid-cols-3" data-reveal>
-        {countries.map((c) => <li class="border-b border-line py-3 text-[1rem] font-medium">{c}</li>)}
-      </ul>
+    <div class="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+      <div data-reveal>
+        <p class="font-display text-[clamp(6rem,14vw,10rem)] font-bold leading-[0.85] text-accent [font-variant-numeric:tabular-nums]">{countries.length}</p>
+        <h2 class="mt-5 text-[clamp(1.8rem,4vw,2.7rem)] font-bold leading-[1.1]">Countries with Supertherm machines running</h2>
+        <p class="mt-4 max-w-md text-lg leading-7 text-muted">
+          More than 1000 machines delivered across South Asia, Southeast Asia and the Gulf, all built and
+          serviced from Bahadurgarh.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        {regions.map((r, i) => (
+          <div class="plate card flex flex-col p-6" data-tilt data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <div class="flex items-baseline justify-between gap-3 border-b border-line pb-4">
+              <h3 class="font-display text-[1.1rem] font-semibold leading-tight">{r.name}</h3>
+              <span class="font-display text-[1.6rem] font-bold leading-none text-accent [font-variant-numeric:tabular-nums]">{r.countries.length}</span>
+            </div>
+            <ul class="mt-2">
+              {r.countries.map((c) => (
+                <li class="flex items-center justify-between gap-2 border-b border-line py-3 text-[1rem] font-medium last:border-0">
+                  <span class="flex items-center gap-2"><Icon name="pin" class="h-4 w-4 shrink-0 text-faint" />{c}</span>
+                  {c === company.address.country && <span class="rounded bg-molten-500 px-1.5 py-0.5 text-[0.7rem] font-semibold text-[#1a0a00]">Head office</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
