@@ -132,10 +132,7 @@ async function boot() {
   } catch (e: any) {
     if (e.code === 'no_backend' || e.code === 'offline') {
       showLogin();
-      setupNotice(
-        '<strong>The console is not connected.</strong> This copy of the site is running without its backend, so signing in is not possible here. On the live site, check that the Cloudflare setup in <code>docs/CMS-SETUP.md</code> is complete.',
-        true
-      );
+      setupNotice('Sign-in is unavailable right now. Please try again in a few minutes.', false);
     } else if (e.code === 'not_configured' || e.code === 'not_migrated') {
       showLogin();
       setupNotice(`<strong>Setup is not finished.</strong> ${e.message}`, false);
@@ -143,7 +140,7 @@ async function boot() {
       showLogin();
       if (e.data.has_admin === false) {
         $('#cx-setup').innerHTML =
-          '<strong>No admin account exists yet.</strong> Create the first one with <code>npm run cms:admin</code> (see <code>docs/CMS-SETUP.md</code>).';
+          'No admin account has been set up yet. Ask your website developer to create one.';
         $('#cx-setup').hidden = false;
       }
       $<HTMLInputElement>('#cx-email').focus();

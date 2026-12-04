@@ -4,7 +4,17 @@ import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import StatStrip from '../components/StatStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
 import { clientSectors, clientLogos, heroFor } from '../data/content';
+
+// What each industry mostly buys from us, shown on its tile. Sector names are
+// editable in the console, so this matches by keyword and falls back to forging.
+const processFor = (sector: string) => {
+  if (/foundr|cast|melt/i.test(sector)) return { icon: 'melt', label: 'Melting furnaces' };
+  if (/tube|pipe/i.test(sector)) return { icon: 'weld', label: 'HF tube welders' };
+  if (/bearing|tool|component|gear|shaft/i.test(sector)) return { icon: 'hardening', label: 'Induction hardening' };
+  return { icon: 'forge', label: 'Billet heaters' };
+};
 
 const hero = heroFor('clients', { title: 'Our clients' });
 ---
@@ -39,10 +49,13 @@ const hero = heroFor('clients', { title: 'Our clients' });
         <p class="shrink-0 font-display text-[0.95rem] font-semibold text-faint">{clientSectors.length} industries</p>
       </div>
       <ol class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5" data-heat>
-        {clientSectors.map((s, i) => (
-          <li class="heat-tile plate card flex min-h-[8.5rem] flex-col justify-between p-5 sm:p-6" data-tilt data-heat-item>
-            <span class="font-display text-[0.85rem] font-semibold text-accent [font-variant-numeric:tabular-nums]">{String(i + 1).padStart(2, '0')}</span>
-            <span class="mt-6 font-display text-[1.1rem] font-semibold leading-snug sm:text-[1.2rem]">{s}</span>
+        {clientSectors.map((s) => (
+          <li class="heat-tile plate card flex min-h-[10rem] flex-col justify-between p-5 sm:p-6" data-tilt data-heat-item>
+            <Icon name={processFor(s).icon} class="plate-icon h-7 w-7 text-accent" />
+            <div class="mt-6">
+              <span class="block font-display text-[1.1rem] font-semibold leading-snug sm:text-[1.2rem]">{s}</span>
+              <span class="mt-1 block text-[0.85rem] text-faint">{processFor(s).label}</span>
+            </div>
           </li>
         ))}
       </ol>

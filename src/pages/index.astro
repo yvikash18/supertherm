@@ -162,9 +162,9 @@ const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
               </div>
             </div>
             <ul class="grid grid-cols-1 content-start gap-px border-b border-line bg-line sm:grid-cols-2">
-              {d.items.map((it, j) => (
-                <li class="flex items-baseline gap-3 bg-panel px-6 py-3.5 text-[0.96rem]">
-                  <span class="w-6 shrink-0 font-display text-[0.8rem] font-semibold text-accent [font-variant-numeric:tabular-nums]">{String(j + 1).padStart(2, '0')}</span>
+              {d.items.map((it) => (
+                <li class="flex items-center gap-3 bg-panel px-6 py-3.5 text-[0.96rem]">
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-molten-500" aria-hidden="true"></span>
                   <span>{it}</span>
                 </li>
               ))}

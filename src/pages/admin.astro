@@ -37,10 +37,8 @@ const defaultsJson = JSON.stringify(defaults).replace(/</g, '\\u003c');
         <p class="note">Sign in to edit the website.</p>
 
         <div id="cx-setup" class="cx-notice" role="status" hidden></div>
-        <div id="cx-preview" hidden>
-          <button type="button" id="cx-preview-btn" class="btn btn-line cx-full">Preview the editor</button>
-          <p class="note">Opens the editor with the site's built-in content. Nothing can be saved or published in preview.</p>
-        </div>
+        <!-- Preview mode is kept in the script but not offered on the sign-in screen -->
+        <div id="cx-preview" hidden><button type="button" id="cx-preview-btn" hidden></button></div>
 
         <form id="cx-login-form" class="cx-stack" novalidate>
           <div class="field">
@@ -121,7 +119,7 @@ const defaultsJson = JSON.stringify(defaults).replace(/</g, '\\u003c');
         <h2 id="cx-pub-h" class="h3">Publish to the live site</h2>
         <p>Everything saved in the console goes live. The site rebuilds, which takes a few minutes.</p>
         <p id="cx-pub-warn" class="cx-notice" hidden><strong>You have unsaved changes.</strong> They are not included. Cancel and save them first if you want them published.</p>
-        <p id="cx-pub-hook" class="cx-notice" hidden><strong>No deploy hook is set.</strong> The content will be marked as published, but the site will not rebuild by itself. See <code>docs/CMS-SETUP.md</code>.</p>
+        <p id="cx-pub-hook" class="cx-notice" hidden><strong>Automatic update is off.</strong> Your changes are saved and marked as published; they appear on the website at its next update.</p>
         <div class="field">
           <label for="cx-pub-note">Note (optional)</label>
           <input id="cx-pub-note" class="input" type="text" maxlength="300" />

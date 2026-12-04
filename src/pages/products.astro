@@ -8,7 +8,6 @@ import { si } from '../lib/format';
 import { company, products, heroFor } from '../data/content';
 
 const hero = heroFor('products', { title: 'Our products' });
-const pad = (n: number) => String(n).padStart(2, '0');
 
 // The detail tabs of one product: specifications first, then the lists.
 type Tab = { id: string; label: string; kind: 'tables' | 'meta' | 'list'; items?: string[] };
@@ -55,9 +54,9 @@ const productSchema = {
   <!-- Sticky quick-nav: follows the scroll -->
   <nav aria-label="Product sections" class="sticky top-[4.75rem] z-20 border-b border-line bg-ink/95 backdrop-blur">
     <div class="mx-auto flex w-full max-w-7xl overflow-x-auto px-5 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      {products.map((p, i) => (
+      {products.map((p) => (
         <a href={`#${p.slug}`} data-spy-link={p.slug} class="qnav">
-          <span class="qnav-n">{pad(i + 1)}</span>{p.name}
+          {p.name}
         </a>
       ))}
     </div>
@@ -68,11 +67,8 @@ const productSchema = {
     return (
     <section id={p.slug} data-spy-section class:list={['scroll-mt-36 border-b border-line py-16 sm:py-24', i % 2 === 1 && 'bg-ink-2']} aria-labelledby={`${p.slug}-h`}>
       <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-        <!-- Header row: index, name, series -->
-        <div class="grid gap-4 border-b border-line pb-8 lg:grid-cols-[auto_1fr_auto] lg:items-end lg:gap-10">
-          <p class="font-display text-[clamp(3rem,7vw,5rem)] font-bold leading-[0.85] text-accent [font-variant-numeric:tabular-nums]" data-reveal>
-            {pad(i + 1)}<span class="text-[0.4em] text-faint">/{pad(products.length)}</span>
-          </p>
+        <!-- Header row: name and series -->
+        <div class="grid gap-4 border-b border-line pb-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10">
           <div>
             <p class="eyebrow" data-reveal>{p.tag}</p>
             <Rise id={`${p.slug}-h`} text={p.name} class="mt-2 text-[clamp(1.9rem,4.4vw,3rem)] font-bold leading-[1.05]" />
@@ -213,8 +209,6 @@ const productSchema = {
     position: relative;
     display: inline-flex;
     flex: none;
-    align-items: baseline;
-    gap: 0.5rem;
     white-space: nowrap;
     padding: 1rem 1.1rem;
     font-size: 0.92rem;
@@ -223,7 +217,6 @@ const productSchema = {
     transition: color 0.2s;
   }
   .qnav:first-child { padding-left: 0; }
-  .qnav-n { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; color: rgb(var(--c-faint)); transition: color 0.2s; }
   .qnav::after {
     content: '';
     position: absolute;
@@ -239,7 +232,6 @@ const productSchema = {
   .qnav:first-child::after { left: 0; }
   .qnav:hover { color: rgb(var(--c-fg)); }
   .qnav[aria-current='true'] { color: rgb(var(--c-fg)); }
-  .qnav[aria-current='true'] .qnav-n { color: rgb(var(--c-molten-400)); }
   .qnav[aria-current='true']::after { transform: scaleX(1); }
 
   /* Detail tabs: a sliding molten underline marks the open tab */
