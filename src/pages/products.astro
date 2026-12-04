@@ -121,8 +121,25 @@ const productSchema = {
           </div>
         </div>
 
-        <!-- Details: one tab at a time, specifications open first -->
-        <div id={`${p.slug}-details`} class="mt-16 scroll-mt-40" data-tabs data-reveal>
+        <!-- Details: closed behind one button; inside, one tab at a time -->
+        <div class="mt-14 border-y border-line" data-reveal>
+          <button
+            type="button"
+            class="details-toggle"
+            aria-expanded="false"
+            aria-controls={`${p.slug}-details`}
+            data-details-toggle
+          >
+            <span class="text-left">
+              <span class="block font-display text-[1.15rem] font-semibold sm:text-[1.25rem]">Specifications and details</span>
+              <span class="mt-1 block text-[0.92rem] text-faint">Ratings, engineering, safety features and options for the {p.name}</span>
+            </span>
+            <span class="details-icon" aria-hidden="true"><Icon name="chevron" class="h-5 w-5" /></span>
+          </button>
+
+          <div id={`${p.slug}-details`} class="details-body" inert data-details>
+          <div class="min-h-0 overflow-hidden">
+          <div class="pb-10" data-tabs>
           <div role="tablist" aria-label={`${p.name} details`} class="tabbar">
             {tabs.map((t, ti) => (
               <button
@@ -193,6 +210,9 @@ const productSchema = {
               )}
             </div>
           ))}
+          </div>
+          </div>
+          </div>
         </div>
       </div>
     </section>
@@ -232,6 +252,40 @@ const productSchema = {
   .qnav:hover { color: rgb(var(--c-fg)); }
   .qnav[aria-current='true'] { color: rgb(var(--c-fg)); }
   .qnav[aria-current='true']::after { transform: scaleX(1); }
+
+  /* Details: one button opens the whole block; the height animates */
+  .details-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.4rem 0;
+  }
+  .details-toggle:hover .details-icon { border-color: rgb(var(--c-molten-500)); color: rgb(var(--c-molten-400)); }
+  .details-toggle:focus-visible { outline: 2px solid rgb(var(--c-molten-500)); outline-offset: 4px; border-radius: 6px; }
+  .details-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(var(--c-line));
+    border-radius: 50%;
+    transition: transform 0.4s var(--ease-out-expo), background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .details-toggle[aria-expanded='true'] .details-icon {
+    transform: rotate(180deg);
+    background: rgb(var(--c-molten-500));
+    border-color: rgb(var(--c-molten-500));
+    color: #1a0a00;
+  }
+  .details-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease-out-expo);
+  }
+  .details-body.is-open { grid-template-rows: 1fr; }
 
   /* Detail tabs: a sliding molten underline marks the open tab */
   .tabbar {
@@ -284,6 +338,20 @@ const productSchema = {
 </style>
 
 <script>
+  // Details: open and close the block under each product.
+  document.querySelectorAll<HTMLButtonElement>('[data-details-toggle]').forEach((btn) => {
+    const body = document.getElementById(btn.getAttribute('aria-controls')!);
+    if (!body) return;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      body.classList.toggle('is-open', open);
+      body.inert = !open;
+      // The tab underline is measured once the tabs can be seen.
+      if (open) requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    });
+  });
+
   // Detail tabs: click or arrow keys switch; the underline slides to the open tab.
   document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((box) => {
     const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
