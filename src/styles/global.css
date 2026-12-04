@@ -309,7 +309,7 @@ body { top: 0 !important; position: static !important; }
 .js [data-wipe].is-visible > * { clip-path: inset(0); transform: none; }
 /* Slideshow photos keep their crossfade alongside the wipe */
 .js [data-wipe] > .hero-slide {
-  transition: clip-path 1.1s var(--ease-out-expo), transform 1.6s var(--ease-out-expo), opacity 1.2s ease;
+  transition: clip-path 1.1s var(--ease-out-expo), transform 1.6s var(--ease-out-expo), opacity 0.7s ease;
 }
 
 .js [data-reveal] {
@@ -349,9 +349,51 @@ body { top: 0 !important; position: static !important; }
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 1.2s ease;
+  transition: opacity 0.7s ease;
 }
 .hero-slide.active { opacity: 1; }
+
+/* Hero photo progress: one bar per photo, the current one fills up */
+.hero-progress {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: flex;
+  gap: 0.4rem;
+  padding: 3rem 1rem 0.6rem;
+  background: linear-gradient(to top, rgb(10 10 11 / 0.6), transparent);
+  pointer-events: none;
+}
+.hero-seg {
+  flex: 1;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.hero-seg span {
+  position: relative;
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.28);
+  transition: height 0.2s;
+}
+.hero-seg:hover span { height: 5px; }
+.hero-seg span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--c-molten-500));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.hero-seg.is-done span::after { transform: scaleX(1); }
+.hero-seg.is-active span::after { animation: hero-fill 3.5s linear forwards; }
+[data-hero-carousel]:hover .hero-seg.is-active span::after { animation-play-state: paused; }
+.is-static .hero-seg.is-active span::after { animation: none; transform: scaleX(1); }
+.hero-seg:focus-visible { outline: 2px solid rgb(var(--c-molten-500)); outline-offset: 2px; border-radius: 3px; }
+@keyframes hero-fill { to { transform: scaleX(1); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

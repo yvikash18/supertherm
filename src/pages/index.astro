@@ -83,6 +83,20 @@ const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
             decoding="async"
           />
         ))}
+        {heroPhotos.length > 1 && (
+          <div class="hero-progress" data-hero-progress>
+            {heroPhotos.map((_, i) => (
+              <button
+                type="button"
+                class:list={['hero-seg', { 'is-active': i === 0 }]}
+                aria-label={`Show photo ${i + 1} of ${heroPhotos.length}`}
+                aria-current={i === 0 ? 'true' : undefined}
+              >
+                <span></span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   </section>
@@ -264,16 +278,34 @@ const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
 </Layout>
 
 <script>
-  // Hero photo crossfade; holds still for people who ask for reduced motion.
-  const slides = document.querySelectorAll<HTMLElement>('[data-hero-carousel] .hero-slide');
+  // Hero photo crossfade with a progress bar per photo. The bar of the photo
+  // on show fills over its time on screen; when it is full the next photo
+  // comes in. Hovering the photo pauses it, and a bar can be clicked to jump.
+  // For reduced motion the photos only change when a bar is clicked.
+  const box = document.querySelector<HTMLElement>('[data-hero-carousel]');
+  const slides = [...(box?.querySelectorAll<HTMLElement>('.hero-slide') ?? [])];
+  const segs = [...(box?.querySelectorAll<HTMLButtonElement>('.hero-seg') ?? [])];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (slides.length > 1 && !reduced) {
+  if (box && slides.length > 1) {
+    if (reduced) box.classList.add('is-static');
     let idx = 0;
-    setInterval(() => {
-      if (document.hidden) return;
+    const show = (next: number) => {
       slides[idx].classList.remove('active');
-      idx = (idx + 1) % slides.length;
+      idx = (next + slides.length) % slides.length;
       slides[idx].classList.add('active');
-    }, 5000);
+      segs.forEach((s, i) => {
+        s.classList.remove('is-active');
+        s.classList.toggle('is-done', i < idx);
+        if (i === idx) s.setAttribute('aria-current', 'true');
+        else s.removeAttribute('aria-current');
+      });
+      // Restart the fill animation on the new bar.
+      void segs[idx].offsetWidth;
+      segs[idx].classList.add('is-active');
+    };
+    segs.forEach((s, i) => {
+      s.addEventListener('click', () => show(i));
+      if (!reduced) s.addEventListener('animationend', () => s.classList.contains('is-active') && show(idx + 1));
+    });
   }
 </script>
