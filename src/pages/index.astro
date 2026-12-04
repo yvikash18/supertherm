@@ -25,6 +25,20 @@ import {
 const divisionImage = (title: string) =>
   /melt|furnace|foundry/i.test(title) ? products.find((p) => /melt/i.test(p.slug))?.image : products[0]?.image;
 
+// Each division item links to the product family it belongs to on /products.
+// Items are editable in the console, so this matches by keyword and falls back
+// to the division's own family.
+const slugOf = (re: RegExp) => products.find((p) => re.test(p.slug))?.slug;
+const itemHref = (item: string, division: string) => {
+  const slug =
+    (/weld|tube|pipe mill/i.test(item) && slugOf(/weld/)) ||
+    (/harden/i.test(item) && slugOf(/harden/)) ||
+    (/heater|billet|forg/i.test(item) && slugOf(/forg/)) ||
+    (/melt|furnace|foundr/i.test(item) && slugOf(/melt/)) ||
+    (/melt|furnace|foundry/i.test(division) ? slugOf(/melt/) : slugOf(/forg/));
+  return slug ? `/products#${slug}` : '/products';
+};
+
 // Countries grouped by region. A country added in the console that is not listed here goes under "Other".
 const REGION_OF: Record<string, string> = {
   India: 'South Asia', Nepal: 'South Asia', Bhutan: 'South Asia', Bangladesh: 'South Asia', 'Sri Lanka': 'South Asia',
@@ -177,9 +191,12 @@ const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
             </div>
             <ul class="grid grid-cols-1 content-start gap-px border-b border-line bg-line sm:grid-cols-2">
               {d.items.map((it) => (
-                <li class="flex items-center gap-3 bg-panel px-6 py-3.5 text-[0.96rem]">
-                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-molten-500" aria-hidden="true"></span>
-                  <span>{it}</span>
+                <li class="bg-panel">
+                  <a href={itemHref(it, d.title)} class="div-item group/it flex h-full items-center gap-3 px-6 py-3.5 text-[0.96rem]">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-molten-500 transition-transform group-hover/it:scale-150" aria-hidden="true"></span>
+                    <span class="flex-1">{it}</span>
+                    <Icon name="arrow" class="h-4 w-4 shrink-0 -translate-x-1 text-accent opacity-0 transition-all group-hover/it:translate-x-0 group-hover/it:opacity-100" />
+                  </a>
                 </li>
               ))}
               {d.items.length % 2 === 1 && <li class="hidden bg-panel sm:block" aria-hidden="true"></li>}

@@ -353,6 +353,11 @@ body { top: 0 !important; position: static !important; }
 }
 .hero-slide.active { opacity: 1; }
 
+/* Home division lists: each product row is a link */
+.div-item { transition: background-color 0.2s, color 0.2s; }
+.div-item:hover { background: rgb(var(--c-molten-500) / 0.08); color: rgb(var(--c-fg)); }
+.div-item:focus-visible { outline: 2px solid rgb(var(--c-molten-500)); outline-offset: -2px; }
+
 /* Hero photo progress: one bar per photo, the current one fills up */
 .hero-progress {
   position: absolute;
