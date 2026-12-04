@@ -18,10 +18,10 @@ const {
       <p class="mt-4 max-w-[52ch] leading-7 text-muted">{text}</p>
     </div>
     <div class="flex flex-wrap gap-3">
-      <a href="/contact" class="btn btn-primary">
+      <a href="/contact" class="btn btn-primary" data-magnetic="0.4">
         Request a quote <Icon name="arrow" class="h-[1.1rem] w-[1.1rem]" />
       </a>
-      <a href={`tel:${company.phoneRaw}`} class="btn btn-ghost whitespace-nowrap">
+      <a href={`tel:${company.phoneRaw}`} class="btn btn-ghost whitespace-nowrap" data-magnetic="0.3">
         <Icon name="phone" class="h-[1.1rem] w-[1.1rem]" /> {company.phone}
       </a>
     </div>

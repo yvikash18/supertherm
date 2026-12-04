@@ -1,7 +1,10 @@
 // Client behaviour, no libraries: entrance reveals, the milestones timeline,
-// header state, back-to-top, mobile nav, theme toggle and language switch.
+// cursor effects (magnetic buttons, card tilt), header state, back-to-top,
+// mobile nav, theme toggle and language switch.
 
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Cursor effects only where there is a mouse.
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /* ---------------------------------------------------------------- */
 /*  Entrance reveals: fade and rise once when an element scrolls in  */
@@ -82,6 +85,51 @@ function initTimelines() {
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+  });
+}
+
+/* ---------------------------------------------------------------- */
+/*  Magnetic buttons: the button leans towards the cursor            */
+/* ---------------------------------------------------------------- */
+function initMagnetic() {
+  if (prefersReduced || !finePointer) return;
+  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+    const strength = parseFloat(el.dataset.magnetic || '0.35');
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * strength;
+      const y = (e.clientY - r.top - r.height / 2) * strength;
+      el.style.transition = 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s, border-color 0.2s';
+      el.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    el.addEventListener('pointerleave', () => {
+      // Springs back with a slight overshoot
+      el.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, border-color 0.2s';
+      el.style.transform = '';
+    });
+  });
+}
+
+/* ---------------------------------------------------------------- */
+/*  3D tilt: cards turn slightly to follow the cursor                */
+/* ---------------------------------------------------------------- */
+function initTilt() {
+  if (prefersReduced || !finePointer) return;
+  const max = 7; // degrees
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      // Wait until the entrance reveal has finished, so the two don't fight.
+      if (el.hasAttribute('data-reveal') && !el.classList.contains('is-visible')) return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transition = 'transform 0.2s ease-out';
+      el.style.transform = `perspective(800px) rotateX(${(-py * max).toFixed(2)}deg) rotateY(${(px * max).toFixed(2)}deg)`;
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+      el.style.transform = '';
+    });
   });
 }
 
@@ -174,6 +222,8 @@ function initLang() {
 function boot() {
   initReveals();
   initTimelines();
+  initMagnetic();
+  initTilt();
   initScrollUI();
   initMobileNav();
   initTheme();

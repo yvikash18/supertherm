@@ -177,7 +177,7 @@ const glance = [
       <SectionHeading title="After the machine ships" />
       <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
         {advantages.map((a, i) => (
-          <div class="card p-7" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+          <div class="card p-7" data-tilt data-reveal style={`--reveal-delay:${i * 70}ms`}>
             <Icon name={a.icon} class="h-6 w-6 text-accent" />
             <h3 class="mt-4 text-[1.2rem] font-semibold">{a.title}</h3>
             <p class="mt-2 text-[0.95rem] leading-[1.65] text-muted">{a.text}</p>

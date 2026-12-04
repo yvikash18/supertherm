@@ -6,8 +6,8 @@ for **Supertherm Corporations**, a manufacturer of induction heating equipment.
 **Design (v1 refresh):** the dark industrial theme of the first version, near-black
 surfaces with a molten-orange accent and a light theme toggle, set in Space Grotesk
 (headings) and Inter (text). Layouts for the gallery, the client logo wall and the
-testimonials follow v2; decorative effects (glows, gradient text, particle canvas,
-tilt and magnetic buttons) are gone.
+testimonials follow v2. The ember canvas, magnetic buttons and card tilt stay;
+glow blobs, gradient text and glowing card borders are gone.
 
 ## Tech stack
 
@@ -15,7 +15,7 @@ tilt and magnetic buttons) are gone.
 |---------|--------|
 | Framework | [Astro 4](https://astro.build), static output |
 | Styling | Design tokens and components in `src/styles/global.css`, scoped component CSS, Tailwind 3 utilities |
-| Motion | No libraries: short entrance reveals and the milestones timeline on `IntersectionObserver` / scroll (`src/scripts/motion.ts`) |
+| Motion | Rising embers behind the home hero (three.js, `EmberField.astro`); magnetic buttons, card tilt, entrance reveals and the milestones timeline in plain JS (`src/scripts/motion.ts`) |
 | Hero | Crossfading machine photos (`heroPhotos` in `site.ts`, editable in the console) |
 | Type | Space Grotesk and Inter from Google Fonts |
 

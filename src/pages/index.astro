@@ -5,6 +5,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ProductCard from '../components/ProductCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
+import EmberField from '../components/EmberField.astro';
 import { si } from '../lib/format';
 import {
   company,
@@ -29,8 +30,10 @@ import {
   <link slot="head" rel="preload" as="image" href={heroPhotos[0]} fetchpriority="high" />
 
   <!-- ============ HERO ============ -->
-  <section data-ondark class="bg-[#0a0a0b] pb-16 pt-28 sm:pt-32 lg:pb-20">
-    <div class="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+  <section data-ondark class="relative overflow-hidden bg-[#0a0a0b] pb-16 pt-28 sm:pt-32 lg:pb-20">
+    <!-- Rising embers behind the hero (WebGL; off for reduced motion) -->
+    <EmberField class="z-0 opacity-80" />
+    <div class="relative z-[1] mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
       <div>
         <p class="eyebrow">Since {company.established} · Bahadurgarh, Haryana</p>
         <h1 class="mt-5 max-w-[18ch] text-[clamp(2.3rem,5.6vw,4.2rem)] font-bold leading-[1.05]">
@@ -41,10 +44,10 @@ import {
           our own works, and service them for as long as they run.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href="/products" class="btn btn-primary">
+          <a href="/products" class="btn btn-primary" data-magnetic="0.4">
             See the machines <Icon name="arrow" class="h-[1.1rem] w-[1.1rem]" />
           </a>
-          <a href="/contact" class="btn btn-ghost">Talk to an engineer</a>
+          <a href="/contact" class="btn btn-ghost" data-magnetic="0.3">Talk to an engineer</a>
         </div>
       </div>
 
@@ -152,7 +155,7 @@ import {
       <SectionHeading title="After the machine ships" />
       <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
         {advantages.map((a, i) => (
-          <div class="card p-7" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+          <div class="card p-7" data-tilt data-reveal style={`--reveal-delay:${i * 70}ms`}>
             <Icon name={a.icon} class="h-6 w-6 text-accent" />
             <h3 class="mt-4 text-[1.2rem] font-semibold">{a.title}</h3>
             <p class="mt-2 text-[0.95rem] leading-[1.65] text-muted">{a.text}</p>
