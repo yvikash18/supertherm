@@ -16,7 +16,6 @@ import {
   process,
   countries,
   clientLogos,
-  testimonials,
   heroPhotos,
   aboutImages,
 } from '../data/content';
@@ -190,21 +189,6 @@ import {
         {clientLogos.slice(0, 15).map((src, i) => (
           <li data-reveal style={`--reveal-delay:${(i % 5) * 50}ms`}>
             <img src={src} alt={`Supertherm client logo ${i + 1}`} width="436" height="300" loading="lazy" decoding="async" />
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ TESTIMONIALS ============ -->
-  <section class="py-20 sm:py-24">
-    <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-      <SectionHeading title="What customers say" />
-      <ul class="quotes mt-12">
-        {testimonials.map((t, i) => (
-          <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
-            <blockquote>{si(t.quote)}</blockquote>
-            <p>{t.name}{t.org && <span class="font-normal text-muted">, {t.org}</span>}</p>
           </li>
         ))}
       </ul>

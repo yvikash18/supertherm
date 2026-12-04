@@ -4,15 +4,14 @@ import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import StatStrip from '../components/StatStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { si } from '../lib/format';
-import { company, clientSectors, testimonials, clientLogos, heroFor } from '../data/content';
+import { clientSectors, clientLogos, heroFor } from '../data/content';
 
 const hero = heroFor('clients', { title: 'Our clients' });
 ---
 
 <Layout
   title="Clients: Forging and Foundry Manufacturers | Supertherm"
-  description="Forging groups, gear and bearing makers, tube mills and foundries across Asia and the Gulf use Supertherm induction machines. Clients and customer reviews."
+  description="Forging groups, gear and bearing makers, tube mills and foundries across Asia and the Gulf run Supertherm induction heating machines."
 >
   <PageHero title={hero.title} subtitle={hero.subtitle} />
 
@@ -37,20 +36,6 @@ const hero = heroFor('clients', { title: 'Our clients' });
       <ul class="border-b border-line" data-reveal>
         {clientSectors.map((s) => (
           <li class="border-t border-line py-4 font-display text-[1.2rem] font-semibold">{s}</li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="border-t border-line bg-ink-2 py-20 sm:py-24">
-    <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-      <SectionHeading title="What customers say" />
-      <ul class="quotes mt-12">
-        {testimonials.map((t, i) => (
-          <li data-reveal style={`--reveal-delay:${i * 70}ms`}>
-            <blockquote>{si(t.quote)}</blockquote>
-            <p>{t.name}{t.org && <span class="font-normal text-muted">, {t.org}</span>}</p>
-          </li>
         ))}
       </ul>
     </div>
