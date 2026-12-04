@@ -19,16 +19,18 @@ const { product, index = 0 } = Astro.props;
 <article class="card group flex h-full flex-col" data-tilt data-reveal style={`--reveal-delay:${index * 70}ms`}>
   {
     product.image && (
-      <div class="aspect-[16/11] overflow-hidden bg-ink-3">
-        <img
-          src={product.image}
-          alt={`${product.name}, ${product.series}`}
-          width="640"
-          height="440"
-          loading="lazy"
-          decoding="async"
-          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-        />
+      <div class="aspect-[16/11] overflow-hidden bg-ink-3" data-wipe style={`--wd:${index * 90}ms`}>
+        <div class="h-full w-full overflow-hidden">
+          <img
+            src={product.image}
+            alt={`${product.name}, ${product.series}`}
+            width="640"
+            height="440"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        </div>
       </div>
     )
   }

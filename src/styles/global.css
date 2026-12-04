@@ -275,19 +275,71 @@ body { top: 0 !important; position: static !important; }
 }
 
 /* ------------------------------------------------------------------ */
-/*  Entrance: a short fade and rise, once, driven by IntersectionObserver */
+/*  Motion. Each kind has one job:                                     */
+/*    rise   headlines, word by word                                   */
+/*    wipe   photos open left to right                                 */
+/*    reveal blocks (cards, lists, tables) fade and lift               */
+/*    count  figures count up                                          */
+/*  All are triggered by motion.ts adding .is-visible, and all are      */
+/*  guarded behind html.js so nothing stays hidden if scripts fail.    */
 /* ------------------------------------------------------------------ */
-/* Guarded behind html.js so content stays visible if JS fails to load */
+.rise .w {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.rise .w > span { display: inline-block; }
+.js .rise .w > span {
+  transform: translateY(110%);
+  transition: transform 0.9s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 45ms);
+}
+.js .rise.is-visible .w > span { transform: none; }
+
+/* The clip sits on the child so the observed element keeps its box */
+.js [data-wipe] > * {
+  clip-path: inset(0 100% 0 0);
+  transform: scale(1.08);
+  transition: clip-path 1.1s var(--ease-out-expo), transform 1.6s var(--ease-out-expo);
+  transition-delay: var(--wd, 0ms);
+}
+.js [data-wipe].is-visible > * { clip-path: inset(0); transform: none; }
+/* Slideshow photos keep their crossfade alongside the wipe */
+.js [data-wipe] > .hero-slide {
+  transition: clip-path 1.1s var(--ease-out-expo), transform 1.6s var(--ease-out-expo), opacity 1.2s ease;
+}
+
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
+
+/* Buttons: the arrow nudges forward on hover */
+.btn svg { transition: transform 0.25s var(--ease-out-expo); }
+.btn:hover svg:last-child { transform: translateX(3px); }
+
+/* Heat front (clients industries): tiles heat up in turn as the grid
+   scrolls past; the newest glows molten, the ones behind it cool to a
+   warm rule. Without JS every tile is simply shown. */
+.heat-tile { transition: border-color 0.6s ease, box-shadow 0.6s ease, opacity 0.6s ease; }
+.js [data-heat].is-armed .heat-tile { opacity: 0.45; }
+.js [data-heat].is-armed .heat-tile.is-lit,
+.js [data-heat].is-armed .heat-tile.is-hot { opacity: 1; }
+.heat-tile.is-lit { border-color: rgb(var(--c-molten-500) / 0.45); }
+.heat-tile.is-hot {
+  border-color: rgb(var(--c-molten-400));
+  box-shadow: 0 0 0 1px rgb(var(--c-molten-400)), 0 12px 40px -12px rgb(var(--c-molten-500) / 0.6);
+}
+.heat-tile.is-hot::before { transform: scaleX(1); }
 
 /* Hero photo crossfade */
 .hero-slide {
@@ -309,4 +361,5 @@ body { top: 0 !important; position: static !important; }
     scroll-behavior: auto !important;
   }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .rise .w > span, [data-wipe] > * { transform: none !important; clip-path: none !important; }
 }

@@ -1,4 +1,5 @@
-// Client behaviour, no libraries: entrance reveals, the milestones timeline,
+// Client behaviour, no libraries: entrances (rise, wipe, reveal, count), the
+// industries heat front, the milestones timeline,
 // cursor effects (magnetic buttons, card tilt), header state, back-to-top,
 // mobile nav, theme toggle and language switch.
 
@@ -7,16 +8,43 @@ const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /* ---------------------------------------------------------------- */
-/*  Entrance reveals: fade and rise once when an element scrolls in  */
+/*  Entrances: headlines rise, photos wipe, blocks reveal, figures   */
+/*  count. One observer adds .is-visible; CSS does the rest.         */
 /* ---------------------------------------------------------------- */
-function initReveals() {
-  const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-  const show = (el: HTMLElement) => el.classList.add('is-visible');
+const ENTRANCE = '[data-reveal], .rise, [data-wipe], [data-count]';
+
+function countUp(el: HTMLElement) {
+  const target = parseFloat(el.dataset.count || '0');
+  const suffix = el.dataset.suffix || '';
+  if (prefersReduced || !Number.isFinite(target)) return;
+  const start = performance.now();
+  const dur = 1400;
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(2, -10 * t); // ease-out-expo
+    el.textContent = `${Math.round(target * eased)}${suffix}`;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  el.textContent = `0${suffix}`;
+  requestAnimationFrame(step);
+}
+
+function initEntrances() {
+  const els = Array.from(document.querySelectorAll<HTMLElement>(ENTRANCE));
+  const show = (el: HTMLElement) => {
+    if (el.classList.contains('is-visible')) return;
+    el.classList.add('is-visible');
+    if (el.hasAttribute('data-count')) countUp(el);
+  };
 
   if (prefersReduced || !('IntersectionObserver' in window)) {
-    els.forEach(show);
+    els.forEach((el) => el.classList.add('is-visible'));
     return;
   }
+
+  // Page-load headlines start on the next frame so their transition runs.
+  const onLoad = els.filter((e) => e.dataset.rise === 'load');
+  requestAnimationFrame(() => requestAnimationFrame(() => onLoad.forEach(show)));
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -27,23 +55,73 @@ function initReveals() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+    { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
   );
-  els.forEach((el) => io.observe(el));
+  let pending = els.filter((e) => e.dataset.rise !== 'load');
+  pending.forEach((el) => io.observe(el));
 
-  // Safety net: anything already in view, or missed, is shown.
-  const revealInView = () => {
-    els.forEach((el) => {
-      if (el.classList.contains('is-visible')) return;
-      const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.95 && r.bottom > 0) {
+  // A fast jump (anchor link, End key) can carry an element past the screen
+  // between observer checks; sweep on scroll so nothing scrolled past waits.
+  let queued = false;
+  const sweep = () => {
+    queued = false;
+    const limit = window.innerHeight * 0.92;
+    pending = pending.filter((el) => {
+      if (el.classList.contains('is-visible')) return false;
+      if (el.getBoundingClientRect().top < limit) {
         show(el);
         io.unobserve(el);
+        return false;
       }
+      return true;
     });
+    if (!pending.length) window.removeEventListener('scroll', onScroll);
   };
-  requestAnimationFrame(revealInView);
-  setTimeout(revealInView, 1200);
+  const onScroll = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(sweep);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  requestAnimationFrame(sweep);
+}
+
+/* ---------------------------------------------------------------- */
+/*  Heat front: list items heat up one by one as the list scrolls    */
+/*  through the screen; the newest is molten, older ones cool.       */
+/* ---------------------------------------------------------------- */
+function initHeatFront() {
+  document.querySelectorAll<HTMLElement>('[data-heat]').forEach((list) => {
+    const items = Array.from(list.querySelectorAll<HTMLElement>('[data-heat-item]'));
+    if (prefersReduced) {
+      items.forEach((it) => it.classList.add('is-lit'));
+      return;
+    }
+    list.classList.add('is-armed');
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = list.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 when the list's top reaches 85% of the screen, 1 when its bottom reaches 55%.
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.3)));
+      const head = p * items.length;
+      items.forEach((it, i) => {
+        it.classList.toggle('is-lit', i < head - 1);
+        it.classList.toggle('is-hot', i < head && i >= head - 1);
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  });
 }
 
 /* ---------------------------------------------------------------- */
@@ -220,7 +298,8 @@ function initLang() {
 }
 
 function boot() {
-  initReveals();
+  initEntrances();
+  initHeatFront();
   initTimelines();
   initMagnetic();
   initTilt();

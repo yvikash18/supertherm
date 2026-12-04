@@ -3,10 +3,22 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
+import Rise from '../components/Rise.astro';
 import { si } from '../lib/format';
 import { company, products, heroFor } from '../data/content';
 
 const hero = heroFor('products', { title: 'Our products' });
+const pad = (n: number) => String(n).padStart(2, '0');
+
+// The detail tabs of one product: specifications first, then the lists.
+type Tab = { id: string; label: string; kind: 'tables' | 'meta' | 'list'; items?: string[] };
+const tabsFor = (p: (typeof products)[number]): Tab[] => [
+  { id: 'specs', label: 'Specifications', kind: 'tables' },
+  { id: 'engineering', label: 'Engineering', kind: 'meta' },
+  { id: 'safety', label: 'Safety', kind: 'list', items: p.safety },
+  { id: 'highlights', label: 'Highlights', kind: 'list', items: p.features },
+  ...(p.extra ?? []).map((g, gi) => ({ id: `extra-${gi}`, label: g.title, kind: 'list' as const, items: g.items })),
+];
 
 const site = 'https://www.superthermcorporations.com';
 // Product structured data. No `offers`: these machines are quoted per order,
@@ -40,206 +52,295 @@ const productSchema = {
 
   <PageHero title={hero.title} subtitle={hero.subtitle} />
 
-  <!-- Sticky quick-nav -->
-  <nav aria-label="Product sections" class="sticky top-[4.75rem] z-20 border-b border-line bg-ink/95 backdrop-blur" data-spy-nav>
-    <div class="mx-auto flex w-full max-w-7xl gap-2 overflow-x-auto px-5 py-3 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      {products.map((p) => (
-        <a
-          href={`#${p.slug}`}
-          data-spy-link={p.slug}
-          class="flex-none whitespace-nowrap rounded-md border border-line px-3.5 py-2 text-[0.88rem] text-muted transition-colors hover:border-molten-400 hover:text-fg aria-[current=true]:border-molten-500 aria-[current=true]:bg-molten-500 aria-[current=true]:text-[#1a0a00]"
-        >
-          {p.name}
+  <!-- Sticky quick-nav: follows the scroll -->
+  <nav aria-label="Product sections" class="sticky top-[4.75rem] z-20 border-b border-line bg-ink/95 backdrop-blur">
+    <div class="mx-auto flex w-full max-w-7xl overflow-x-auto px-5 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {products.map((p, i) => (
+        <a href={`#${p.slug}`} data-spy-link={p.slug} class="qnav">
+          <span class="qnav-n">{pad(i + 1)}</span>{p.name}
         </a>
       ))}
     </div>
   </nav>
 
-  {products.map((p, i) => (
-    <section id={p.slug} data-spy-section class:list={['scroll-mt-36 border-b border-line py-16 sm:py-20', i % 2 === 1 && 'bg-ink-2']} aria-labelledby={`${p.slug}-h`}>
+  {products.map((p, i) => {
+    const tabs = tabsFor(p);
+    return (
+    <section id={p.slug} data-spy-section class:list={['scroll-mt-36 border-b border-line py-16 sm:py-24', i % 2 === 1 && 'bg-ink-2']} aria-labelledby={`${p.slug}-h`}>
       <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-        <!-- Intro: image + copy -->
-        <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div class:list={[i % 2 === 1 && 'lg:order-2']} data-reveal>
-            <img
-              src={p.image}
-              alt={`${p.name}: ${p.series}`}
-              width="470"
-              height="320"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              class="aspect-[4/3] w-full rounded-lg border border-line bg-ink-3 object-cover"
-            />
+        <!-- Header row: index, name, series -->
+        <div class="grid gap-4 border-b border-line pb-8 lg:grid-cols-[auto_1fr_auto] lg:items-end lg:gap-10">
+          <p class="font-display text-[clamp(3rem,7vw,5rem)] font-bold leading-[0.85] text-accent [font-variant-numeric:tabular-nums]" data-reveal>
+            {pad(i + 1)}<span class="text-[0.4em] text-faint">/{pad(products.length)}</span>
+          </p>
+          <div>
+            <p class="eyebrow" data-reveal>{p.tag}</p>
+            <Rise id={`${p.slug}-h`} text={p.name} class="mt-2 text-[clamp(1.9rem,4.4vw,3rem)] font-bold leading-[1.05]" />
+          </div>
+          <p class="max-w-[22rem] font-medium text-accent lg:text-right" data-reveal style="--reveal-delay:200ms">{p.series}</p>
+        </div>
+
+        <!-- Photo + summary -->
+        <div class="mt-10 grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+          <div class:list={['lg:sticky lg:top-40 lg:self-start', i % 2 === 1 && 'lg:order-2']}>
+            <div class="overflow-hidden rounded-lg border border-line bg-ink-3" data-wipe>
+              <img
+                src={p.image}
+                alt={`${p.name}: ${p.series}`}
+                width="470"
+                height="320"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
           </div>
 
-          <div data-reveal>
-            <p class="eyebrow">{p.tag}</p>
-            <h2 id={`${p.slug}-h`} class="mt-3 text-[clamp(1.8rem,4vw,2.6rem)] font-bold leading-[1.1]">{p.name}</h2>
-            <p class="mt-1.5 font-medium text-accent">{p.series}</p>
-            <p class="mt-4 max-w-prose leading-[1.75] text-muted">{si(p.blurb)}</p>
+          <div>
+            <p class="max-w-prose text-[1.08rem] leading-[1.75] text-muted" data-reveal>{si(p.blurb)}</p>
 
-            <ul class="mt-6 grid grid-cols-2 gap-x-6 border-t border-line">
-              {p.specs.map((s) => <li class="border-b border-line py-2.5 text-[0.92rem] font-medium">{si(s)}</li>)}
+            <ul class="mt-8 grid grid-cols-2 gap-3">
+              {p.specs.map((sp, si_) => (
+                <li class="plate card p-4 sm:p-5" data-reveal style={`--reveal-delay:${si_ * 70}ms`}>
+                  <span class="spec-bar block h-[3px] w-6 rounded-full bg-molten-500"></span>
+                  <span class="mt-3 block font-display text-[1.02rem] font-semibold leading-snug sm:text-[1.1rem]">{si(sp)}</span>
+                </li>
+              ))}
             </ul>
 
-            <p class="mt-6 text-[0.92rem] text-muted">
-              <span class="font-semibold text-fg">Used in:</span> {p.applications.join(', ')}
-            </p>
+            <div class="mt-8" data-reveal>
+              <p class="text-[0.85rem] font-semibold uppercase tracking-[0.08em] text-faint">Used in</p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {p.applications.map((a) => (
+                  <li class="rounded-full border border-line px-3.5 py-1.5 text-[0.9rem]">{a}</li>
+                ))}
+              </ul>
+            </div>
 
-            <a href="/contact" class="btn btn-primary mt-7" data-magnetic="0.35">
-              Ask for a quote <Icon name="arrow" class="h-4 w-4" />
-            </a>
+            <div class="mt-9 flex flex-wrap gap-3" data-reveal>
+              <a href="/contact" class="btn btn-primary" data-magnetic="0.35">
+                Ask for a quote <Icon name="arrow" class="h-4 w-4" />
+              </a>
+              <a href={`#${p.slug}-details`} class="btn btn-ghost">See specifications</a>
+            </div>
           </div>
         </div>
 
-        <!-- Details: closed by default, open one at a time or all at once -->
-        <div class="mt-12" data-acc-group>
-          <div class="flex flex-wrap items-end justify-between gap-3">
-            <h3 class="font-display text-[1.25rem] font-semibold">{p.name}: full details</h3>
-            <button type="button" class="link text-[0.92rem] font-semibold" data-acc-toggle aria-expanded="false">Expand all</button>
+        <!-- Details: one tab at a time, specifications open first -->
+        <div id={`${p.slug}-details`} class="mt-16 scroll-mt-40" data-tabs data-reveal>
+          <div role="tablist" aria-label={`${p.name} details`} class="tabbar">
+            {tabs.map((t, ti) => (
+              <button
+                type="button"
+                role="tab"
+                id={`${p.slug}-tab-${t.id}`}
+                aria-controls={`${p.slug}-panel-${t.id}`}
+                aria-selected={ti === 0 ? 'true' : 'false'}
+                tabindex={ti === 0 ? 0 : -1}
+                class="tab"
+              >
+                {t.label}
+              </button>
+            ))}
+            <span class="tab-ink" aria-hidden="true"></span>
           </div>
 
-          <div class="mt-4 border-t border-line">
-            <details class="acc" name={`${p.slug}-details`}>
-              <summary>
-                <span class="acc-title">Technical specifications</span>
-                <span class="acc-count">{p.specGroups.length} {p.specGroups.length === 1 ? 'table' : 'tables'}</span>
-                <span class="acc-icon" aria-hidden="true"></span>
-              </summary>
-              <div class="acc-body grid gap-6 md:grid-cols-2">
-                {p.specGroups.map((g) => (
-                  <div class="card">
-                    <h4 class="border-b border-line bg-ink-3 px-5 py-3 font-display text-[0.98rem] font-semibold">{si(g.title)}</h4>
-                    <div class="overflow-x-auto">
-                      <table class="w-full border-collapse text-left text-[0.88rem] [font-variant-numeric:tabular-nums]">
-                        <thead>
-                          <tr>
-                            {g.headers.map((h) => (
-                              <th scope="col" class="whitespace-nowrap border-b border-line px-5 py-2.5 text-[0.8rem] font-semibold text-muted">{h}</th>
+          {tabs.map((t, ti) => (
+            <div
+              role="tabpanel"
+              id={`${p.slug}-panel-${t.id}`}
+              aria-labelledby={`${p.slug}-tab-${t.id}`}
+              hidden={ti !== 0}
+              class="tabpanel pt-8"
+            >
+              {t.kind === 'tables' && (
+                <div class:list={['grid gap-6', p.specGroups.length > 1 && 'lg:grid-cols-2']}>
+                  {p.specGroups.map((g) => (
+                    <div class="card overflow-hidden">
+                      <h3 class="border-b border-line px-5 py-4 font-display text-[1.05rem] font-semibold">{si(g.title)}</h3>
+                      <div class="overflow-x-auto">
+                        <table class="spec w-full border-collapse text-left [font-variant-numeric:tabular-nums]">
+                          <thead>
+                            <tr>{g.headers.map((h) => <th scope="col">{h}</th>)}</tr>
+                          </thead>
+                          <tbody>
+                            {g.rows.map((row) => (
+                              <tr>{row.map((cell, ci) => (ci === 0 ? <th scope="row">{si(cell)}</th> : <td>{si(cell)}</td>))}</tr>
                             ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {g.rows.map((row) => (
-                            <tr>
-                              {row.map((cell, ci) => (
-                                <td class:list={['whitespace-nowrap border-b border-line px-5 py-2.5', ci === 0 ? 'font-semibold' : 'text-muted']}>{si(cell)}</td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </details>
+                  ))}
+                </div>
+              )}
 
-            <details class="acc" name={`${p.slug}-details`}>
-              <summary>
-                <span class="acc-title">Engineering</span>
-                <span class="acc-count">{p.meta.length} items</span>
-                <span class="acc-icon" aria-hidden="true"></span>
-              </summary>
-              <dl class="acc-body grid gap-x-10 md:grid-cols-2">
-                {p.meta.map(([k, v]) => (
-                  <div class="border-b border-line py-3">
-                    <dt class="text-[0.85rem] text-faint">{k}</dt>
-                    <dd class="mt-0.5 leading-snug">{si(v)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
+              {t.kind === 'meta' && (
+                <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {p.meta.map(([k, v]) => (
+                    <div class="card p-5">
+                      <dt class="text-[0.85rem] text-faint">{k}</dt>
+                      <dd class="mt-1.5 font-display text-[1.05rem] font-semibold leading-snug">{si(v)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
-            {[
-              { title: 'Safety features', items: p.safety },
-              { title: 'Highlights', items: p.features },
-              ...(p.extra ?? []),
-            ].map((grp) => (
-              <details class="acc" name={`${p.slug}-details`}>
-                <summary>
-                  <span class="acc-title">{grp.title}</span>
-                  <span class="acc-count">{grp.items.length} items</span>
-                  <span class="acc-icon" aria-hidden="true"></span>
-                </summary>
-                <ul class="acc-body grid gap-x-10 md:grid-cols-2">
-                  {grp.items.map((it) => (
-                    <li class="flex items-start gap-3 border-b border-line py-3">
+              {t.kind === 'list' && (
+                <ul class="grid gap-x-10 md:grid-cols-2">
+                  {t.items!.map((it) => (
+                    <li class="flex items-start gap-3 border-b border-line py-3.5">
                       <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-accent" />
                       <span>{si(it)}</span>
                     </li>
                   ))}
                 </ul>
-              </details>
-            ))}
-          </div>
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </section>
-  ))}
+    );
+  })}
 
   <CtaBand title="Not sure which machine fits?" text="Send the part drawing and your production target. An engineer will recommend the configuration and quote it." />
 </Layout>
 
 <style>
-  /* Accordion rows */
-  .acc { border-bottom: 1px solid rgb(var(--c-line)); }
-  .acc summary {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.15rem 0.25rem;
-    cursor: pointer;
-    list-style: none;
+  /* Quick-nav */
+  .qnav {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: baseline;
+    gap: 0.5rem;
+    white-space: nowrap;
+    padding: 1rem 1.1rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: rgb(var(--c-muted));
+    transition: color 0.2s;
   }
-  .acc summary::-webkit-details-marker { display: none; }
-  .acc-title { flex: 1; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; transition: color 0.2s; }
-  .acc summary:hover .acc-title { color: rgb(var(--c-molten-400)); }
-  .acc-count { font-size: 0.85rem; color: rgb(var(--c-faint)); font-variant-numeric: tabular-nums; }
-  .acc-icon { position: relative; width: 1.75rem; height: 1.75rem; flex: none; border: 1px solid rgb(var(--c-line)); border-radius: 50%; transition: background-color 0.2s, border-color 0.2s; }
-  .acc-icon::before,
-  .acc-icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.7rem; height: 2px; background: currentColor; translate: -50% -50%; transition: rotate 0.25s; }
-  .acc-icon::after { rotate: 90deg; }
-  .acc[open] .acc-icon { background: rgb(var(--c-molten-500)); border-color: rgb(var(--c-molten-500)); color: #1a0a00; }
-  .acc[open] .acc-icon::after { rotate: 0deg; }
-  .acc-body { padding: 0.25rem 0.25rem 1.75rem; }
-  .acc[open] .acc-body { animation: acc-in 0.35s var(--ease-out-expo); }
-  @keyframes acc-in { from { opacity: 0; transform: translateY(-6px); } }
+  .qnav:first-child { padding-left: 0; }
+  .qnav-n { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; color: rgb(var(--c-faint)); transition: color 0.2s; }
+  .qnav::after {
+    content: '';
+    position: absolute;
+    left: 1.1rem;
+    right: 1.1rem;
+    bottom: -1px;
+    height: 2px;
+    background: rgb(var(--c-molten-500));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+  .qnav:first-child::after { left: 0; }
+  .qnav:hover { color: rgb(var(--c-fg)); }
+  .qnav[aria-current='true'] { color: rgb(var(--c-fg)); }
+  .qnav[aria-current='true'] .qnav-n { color: rgb(var(--c-molten-400)); }
+  .qnav[aria-current='true']::after { transform: scaleX(1); }
+
+  /* Detail tabs: a sliding molten underline marks the open tab */
+  .tabbar {
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid rgb(var(--c-line));
+    scrollbar-width: none;
+  }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: none;
+    padding: 0.9rem 1rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgb(var(--c-faint));
+    transition: color 0.2s;
+  }
+  .tab:first-of-type { padding-left: 0; }
+  .tab:hover { color: rgb(var(--c-fg)); }
+  .tab[aria-selected='true'] { color: rgb(var(--c-fg)); }
+  .tab:focus-visible { outline: 2px solid rgb(var(--c-molten-500)); outline-offset: -2px; border-radius: 4px; }
+  .tab-ink {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    width: var(--w, 0);
+    transform: translateX(var(--x, 0));
+    background: rgb(var(--c-molten-500));
+    transition: transform 0.4s var(--ease-out-expo), width 0.4s var(--ease-out-expo);
+  }
+  .tabpanel:not([hidden]) { animation: panel-in 0.45s var(--ease-out-expo); }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } }
+
+  .spec-bar { transition: width 0.4s var(--ease-out-expo); }
+  .plate:hover .spec-bar { width: 2.75rem; }
+
+  /* Spec tables */
+  .spec th,
+  .spec td { padding: 0.8rem 1.25rem; border-bottom: 1px solid rgb(var(--c-line)); white-space: nowrap; font-size: 0.92rem; }
+  .spec thead th { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(var(--c-faint)); }
+  .spec tbody th { font-weight: 600; color: rgb(var(--c-fg)); }
+  .spec tbody td { color: rgb(var(--c-muted)); }
+  .spec tbody tr:last-child > * { border-bottom: 0; }
+  .spec tbody tr { transition: background-color 0.15s; }
+  .spec tbody tr:hover { background: rgb(var(--c-molten-500) / 0.07); }
 </style>
 
 <script>
-  // "Expand all / Collapse all" per product. Opening all removes the
-  // one-at-a-time grouping (the shared `name`), collapsing restores it.
-  document.querySelectorAll<HTMLElement>('[data-acc-group]').forEach((group) => {
-    const btn = group.querySelector<HTMLButtonElement>('[data-acc-toggle]');
-    const items = [...group.querySelectorAll<HTMLDetailsElement>('details.acc')];
-    const names = items.map((d) => d.getAttribute('name'));
-    const sync = () => {
-      const allOpen = items.every((d) => d.open);
-      if (btn) {
-        btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
-        btn.setAttribute('aria-expanded', String(allOpen));
-      }
+  // Detail tabs: click or arrow keys switch; the underline slides to the open tab.
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((box) => {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const ink = box.querySelector<HTMLElement>('.tab-ink');
+    const bar = box.querySelector<HTMLElement>('[role="tablist"]');
+    const moveInk = (t: HTMLElement) => {
+      if (!ink) return;
+      const pad = t === tabs[0] ? 0 : parseFloat(getComputedStyle(t).paddingLeft);
+      ink.style.setProperty('--x', `${t.offsetLeft + pad}px`);
+      ink.style.setProperty('--w', `${t.offsetWidth - pad - parseFloat(getComputedStyle(t).paddingRight)}px`);
     };
-    btn?.addEventListener('click', () => {
-      const open = !items.every((d) => d.open);
-      items.forEach((d, i) => {
-        if (open) d.removeAttribute('name');
-        else if (names[i]) d.setAttribute('name', names[i]!);
-        d.open = open;
+    const select = (t: HTMLButtonElement, focus = false) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(x.getAttribute('aria-controls')!);
+        if (panel) panel.hidden = !on;
       });
-      sync();
+      moveInk(t);
+      if (focus) t.focus();
+      bar?.scrollTo({ left: t.offsetLeft - 24, behavior: 'smooth' });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (e.key === 'Home') select(tabs[0], true);
+        else if (e.key === 'End') select(tabs[tabs.length - 1], true);
+        else if (step) select(tabs[(i + step + tabs.length) % tabs.length], true);
+        else return;
+        e.preventDefault();
+      });
     });
-    items.forEach((d) => d.addEventListener('toggle', sync));
+    const current = () => tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0];
+    moveInk(current());
+    document.fonts?.ready.then(() => moveInk(current()));
+    window.addEventListener('resize', () => moveInk(current()));
   });
 
-  // Quick-nav: highlight the product in view and keep its tab visible.
+  // Quick-nav: mark the product on screen and keep its link in view.
   const links = new Map(
     [...document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]')].map((a) => [a.dataset.spyLink!, a])
   );
   const setActive = (id: string) => {
     links.forEach((a, key) => a.setAttribute('aria-current', String(key === id)));
-    links.get(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const a = links.get(id);
+    a?.parentElement?.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
   };
   const spy = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),

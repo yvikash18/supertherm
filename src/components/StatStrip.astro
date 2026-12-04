@@ -12,7 +12,7 @@ import { stats } from '../data/content';
             <span class="mt-1 block text-[0.85rem] text-faint">{s.sub}</span>
           </dt>
           <dd class="font-display text-[clamp(2.2rem,5vw,3.2rem)] font-bold leading-none text-accent [font-variant-numeric:tabular-nums]">
-            {s.value}{s.suffix}
+            <span data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</span>
           </dd>
         </div>
       ))

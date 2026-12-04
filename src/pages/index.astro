@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import EmberField from '../components/EmberField.astro';
+import Rise from '../components/Rise.astro';
 import { si } from '../lib/format';
 import {
   company,
@@ -48,15 +49,19 @@ const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
     <EmberField class="z-0 opacity-80" />
     <div class="relative z-[1] mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
       <div>
-        <p class="eyebrow">Since {company.established} · Bahadurgarh, Haryana</p>
-        <h1 class="mt-5 max-w-[18ch] text-[clamp(2.3rem,5.6vw,4.2rem)] font-bold leading-[1.05]">
-          Induction heating machines for forging, hardening, melting and welding
-        </h1>
-        <p class="mt-6 max-w-[36rem] text-[1.12rem] leading-7 text-muted">
+        <p class="eyebrow" data-reveal>Since {company.established} · Bahadurgarh, Haryana</p>
+        <Rise
+          as="h1"
+          onload
+          delay={100}
+          text="Induction heating machines for forging, hardening, melting and welding"
+          class="mt-5 max-w-[18ch] text-[clamp(2.3rem,5.6vw,4.2rem)] font-bold leading-[1.05]"
+        />
+        <p class="mt-6 max-w-[36rem] text-[1.12rem] leading-7 text-muted" data-reveal style="--reveal-delay:450ms">
           We design and build billet heaters, hardening machines, melting furnaces and HF tube welders at
           our own works, and service them for as long as they run.
         </p>
-        <div class="mt-9 flex flex-wrap gap-3">
+        <div class="mt-9 flex flex-wrap gap-3" data-reveal style="--reveal-delay:600ms">
           <a href="/products" class="btn btn-primary" data-magnetic="0.4">
             See the machines <Icon name="arrow" class="h-[1.1rem] w-[1.1rem]" />
           </a>
@@ -64,7 +69,7 @@ const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
         </div>
       </div>
 
-      <div class="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-[#16161b]" data-hero-carousel>
+      <div class="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-[#16161b]" data-hero-carousel data-wipe style="--wd:300ms">
         {heroPhotos.map((src, i) => (
           <img
             src={src}
@@ -105,7 +110,7 @@ const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
         <SectionHeading title="What our machines do">
           Whatever the metal and the process, we match the coil, power source and automation to it.
         </SectionHeading>
-        <div class="mt-8 aspect-[4/3] overflow-hidden rounded-lg border border-line" data-reveal>
+        <div class="mt-8 aspect-[4/3] overflow-hidden rounded-lg border border-line" data-wipe>
           <img
             src={aboutImages.capability}
             alt="Supertherm induction machine at the Bahadurgarh works"
@@ -139,7 +144,7 @@ const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
       <div class="mt-12 grid gap-6 lg:grid-cols-2">
         {divisions.map((d, i) => (
           <article class="plate card flex flex-col" data-reveal style={`--reveal-delay:${i * 80}ms`}>
-            <div class="relative aspect-[16/7] overflow-hidden bg-ink-3">
+            <div class="relative aspect-[16/7] overflow-hidden bg-ink-3" data-wipe style={`--wd:${i * 120}ms`}>
               <img
                 src={divisionImage(d.title)}
                 alt=""
@@ -207,7 +212,7 @@ const regions = ['South Asia', 'Gulf and West Asia', 'Southeast Asia', 'Other']
   <section class="border-t border-line py-20 sm:py-24">
     <div class="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
       <div data-reveal>
-        <p class="font-display text-[clamp(6rem,14vw,10rem)] font-bold leading-[0.85] text-accent [font-variant-numeric:tabular-nums]">{countries.length}</p>
+        <p class="font-display text-[clamp(6rem,14vw,10rem)] font-bold leading-[0.85] text-accent [font-variant-numeric:tabular-nums]"><span data-count={countries.length}>{countries.length}</span></p>
         <h2 class="mt-5 text-[clamp(1.8rem,4vw,2.7rem)] font-bold leading-[1.1]">Countries with Supertherm machines running</h2>
         <p class="mt-4 max-w-md text-lg leading-7 text-muted">
           More than 1000 machines delivered across South Asia, Southeast Asia and the Gulf, all built and

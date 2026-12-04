@@ -1,4 +1,5 @@
 ---
+import Rise from './Rise.astro';
 import { company } from '../data/content';
 import Icon from './Icon.astro';
 interface Props {
@@ -14,7 +15,7 @@ const {
 <section class="border-t border-line bg-ink-2 py-16 sm:py-20">
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 sm:px-6 md:flex-row md:items-end md:justify-between" data-reveal>
     <div>
-      <h2 class="max-w-[22ch] text-[clamp(1.7rem,4vw,2.6rem)] font-bold leading-[1.1]">{title}</h2>
+      <Rise text={title} class="max-w-[22ch] text-[clamp(1.7rem,4vw,2.6rem)] font-bold leading-[1.1]" />
       <p class="mt-4 max-w-[52ch] leading-7 text-muted">{text}</p>
     </div>
     <div class="flex flex-wrap gap-3">

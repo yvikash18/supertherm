@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import CtaBand from '../components/CtaBand.astro';
 import EmberField from '../components/EmberField.astro';
 import Icon from '../components/Icon.astro';
+import Rise from '../components/Rise.astro';
 import { si } from '../lib/format';
 import {
   company,
@@ -94,15 +95,20 @@ const barRows = comparison.rows
 
       <div class="mt-8 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <h1 class="eyebrow">{hero.title}</h1>
-          <p class="mt-5 max-w-[17ch] font-display text-[clamp(2.3rem,5.4vw,4.1rem)] font-bold leading-[1.05]">
-            Three decades of building induction machines
-          </p>
-          {hero.subtitle && <p class="mt-6 max-w-[36rem] text-[1.1rem] leading-7 text-muted">{hero.subtitle}</p>}
+          <h1 class="eyebrow" data-reveal>{hero.title}</h1>
+          <Rise
+            as="p"
+            onload
+            delay={100}
+            text="Three decades of building induction machines"
+            class="mt-5 max-w-[17ch] font-display text-[clamp(2.3rem,5.4vw,4.1rem)] font-bold leading-[1.05]"
+          />
+          {hero.subtitle && <p class="mt-6 max-w-[36rem] text-[1.1rem] leading-7 text-muted" data-reveal style="--reveal-delay:400ms">{hero.subtitle}</p>}
         </div>
 
         <!-- Two machine photos, overlapping -->
         <div class="relative mx-auto w-full max-w-[34rem] pb-14 pr-10 sm:pb-20 sm:pr-16">
+          <div data-wipe style="--wd:250ms">
           <img
             src={aboutImages.capability2}
             alt="Supertherm induction hardening machine with CNC control panel"
@@ -113,6 +119,8 @@ const barRows = comparison.rows
             decoding="async"
             class="aspect-[4/3] w-full rounded-lg border border-line object-cover"
           />
+          </div>
+          <div class="absolute bottom-0 right-0 w-[58%]" data-wipe style="--wd:650ms">
           <img
             src={aboutImages.secondary}
             alt="Supertherm billet heater with feeder and control desk"
@@ -120,8 +128,9 @@ const barRows = comparison.rows
             height="380"
             loading="eager"
             decoding="async"
-            class="absolute bottom-0 right-0 aspect-[3/2] w-[58%] rounded-lg border-4 border-[#0a0a0b] object-cover shadow-2xl"
+            class="aspect-[3/2] w-full rounded-lg border-4 border-[#0a0a0b] object-cover shadow-2xl"
           />
+          </div>
         </div>
       </div>
 
@@ -129,7 +138,7 @@ const barRows = comparison.rows
         {stats.map((s, i) => (
           <div class="flex flex-col-reverse bg-[#0e0e10] px-5 py-6" data-reveal style={`--reveal-delay:${i * 60}ms`}>
             <dt class="mt-1 text-[0.9rem] text-muted">{s.label}</dt>
-            <dd class="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-none text-accent [font-variant-numeric:tabular-nums]">{s.value}{s.suffix}</dd>
+            <dd class="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-none text-accent [font-variant-numeric:tabular-nums]"><span data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</span></dd>
           </div>
         ))}
       </dl>
@@ -139,9 +148,9 @@ const barRows = comparison.rows
   <!-- ============ STORY ============ -->
   <section class="py-20 sm:py-28">
     <div class="mx-auto w-full max-w-7xl px-5 sm:px-6">
-      <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-20" data-reveal>
-        <h2 class="max-w-[16ch] text-[clamp(1.9rem,4.2vw,3rem)] font-bold leading-[1.08]">We build the machine, and we stay with it</h2>
-        <div>
+      <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <Rise text="We build the machine, and we stay with it" class="max-w-[16ch] text-[clamp(1.9rem,4.2vw,3rem)] font-bold leading-[1.08]" />
+        <div data-reveal style="--reveal-delay:200ms">
           <p class="text-[1.12rem] leading-8 text-muted">
             Supertherm makes induction heating equipment: hardening machines, billet and bar heaters, melting
             power sources up to 750 kW, high-frequency welders, and annealing and brazing systems.
@@ -186,6 +195,7 @@ const barRows = comparison.rows
         <SectionHeading title="Milestones">
           From Bahadurgarh, Haryana, since {company.established}, to machines running in {countries.length} countries.
         </SectionHeading>
+        <div class="mt-8 hidden lg:block" data-wipe>
         <img
           src={aboutImages.capability}
           alt="Supertherm induction machine at the works"
@@ -193,8 +203,9 @@ const barRows = comparison.rows
           height="900"
           loading="lazy"
           decoding="async"
-          class="mt-8 hidden aspect-[4/3] w-full rounded-lg border border-line object-cover lg:block"
+          class="aspect-[4/3] w-full rounded-lg border border-line object-cover"
         />
+        </div>
       </div>
 
       <ol class="timeline relative" data-timeline>
@@ -273,13 +284,13 @@ const barRows = comparison.rows
   <!-- ============ VISION & MISSION ============ -->
   <section data-ondark class="bg-[#0a0a0b] py-20 sm:py-28">
     <div class="mx-auto grid w-full max-w-7xl gap-14 px-5 sm:px-6 md:grid-cols-2">
-      <div data-reveal>
-        <h2 class="eyebrow">Our vision</h2>
-        <p class="mt-4 font-display text-[clamp(1.8rem,3.8vw,2.8rem)] font-bold leading-[1.1]">{visionMission.vision}</p>
+      <div>
+        <h2 class="eyebrow" data-reveal>Our vision</h2>
+        <Rise as="p" text={visionMission.vision} class="mt-4 font-display text-[clamp(1.8rem,3.8vw,2.8rem)] font-bold leading-[1.1]" />
       </div>
-      <div data-reveal style="--reveal-delay:100ms">
-        <h2 class="eyebrow">Our mission</h2>
-        <p class="mt-4 font-display text-[clamp(1.8rem,3.8vw,2.8rem)] font-bold leading-[1.1]">{visionMission.mission}</p>
+      <div>
+        <h2 class="eyebrow" data-reveal style="--reveal-delay:100ms">Our mission</h2>
+        <Rise as="p" delay={150} text={visionMission.mission} class="mt-4 font-display text-[clamp(1.8rem,3.8vw,2.8rem)] font-bold leading-[1.1]" />
       </div>
     </div>
   </section>

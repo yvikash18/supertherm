@@ -38,9 +38,9 @@ const hero = heroFor('clients', { title: 'Our clients' });
         </SectionHeading>
         <p class="shrink-0 font-display text-[0.95rem] font-semibold text-faint">{clientSectors.length} industries</p>
       </div>
-      <ol class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+      <ol class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5" data-heat>
         {clientSectors.map((s, i) => (
-          <li class="plate card flex min-h-[8.5rem] flex-col justify-between p-5 sm:p-6" data-tilt data-reveal style={`--reveal-delay:${(i % 5) * 50}ms`}>
+          <li class="heat-tile plate card flex min-h-[8.5rem] flex-col justify-between p-5 sm:p-6" data-tilt data-heat-item>
             <span class="font-display text-[0.85rem] font-semibold text-accent [font-variant-numeric:tabular-nums]">{String(i + 1).padStart(2, '0')}</span>
             <span class="mt-6 font-display text-[1.1rem] font-semibold leading-snug sm:text-[1.2rem]">{s}</span>
           </li>
