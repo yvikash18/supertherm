@@ -37,6 +37,12 @@ const timeline = [
   { year: '2005', title: 'Melting division', text: 'Expanded into ferrous and non-ferrous melting and holding furnaces.' },
   { year: '2013', title: 'IGBT power sources', text: 'Moved to solid-state IGBT power sources up to 750 kW.' },
   { year: '2020', title: 'Nine countries', text: 'More than 1000 machines delivered across Asia and the Gulf.' },
+  // Always ends at the year the site was built.
+  {
+    year: String(new Date().getFullYear()),
+    title: 'Today',
+    text: `${new Date().getFullYear() - company.established} years on: forging, hardening, melting and HF welding machines, designed, built and serviced from Bahadurgarh.`,
+  },
 ];
 
 // "At a glance": spec-plate tiles. Big value, small label, one line of context.

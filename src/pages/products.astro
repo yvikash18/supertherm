@@ -97,7 +97,7 @@ const productSchema = {
 
             <ul class="mt-8 grid grid-cols-2 gap-3">
               {p.specs.map((sp, si_) => (
-                <li class="plate card p-4 sm:p-5" data-reveal style={`--reveal-delay:${si_ * 70}ms`}>
+                <li class="spec-tile card p-4 sm:p-5" data-reveal style={`--reveal-delay:${si_ * 70}ms`}>
                   <span class="spec-bar block h-[3px] w-6 rounded-full bg-molten-500"></span>
                   <span class="mt-3 block font-display text-[1.02rem] font-semibold leading-snug sm:text-[1.1rem]">{si(sp)}</span>
                 </li>
@@ -324,7 +324,7 @@ const productSchema = {
   @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } }
 
   .spec-bar { transition: width 0.4s var(--ease-out-expo); }
-  .plate:hover .spec-bar { width: 2.75rem; }
+  .spec-tile:hover .spec-bar { width: 2.75rem; }
 
   /* Spec tables */
   .spec th,
